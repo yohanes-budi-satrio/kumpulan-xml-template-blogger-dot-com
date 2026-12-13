@@ -1,0 +1,4507 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <head>
+    <meta expr:content='data:blog.isMobile ? &quot;width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0&quot; : &quot;width=device-width,initial-scale=1.0&quot;' name='viewport'/>
+    <b:include data='blog' name='all-head-content'/>
+    <title><data:blog.pageTitle/></title>
+
+    <!-- Bootstrap Icons CDN untuk Tombol Navigasi Top/Bottom & Drawer -->
+    <link href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css' rel='stylesheet'/>
+
+    <!-- Inisialisasi Awal Tema (Anti-Flicker Light/Dark - Default Dark) -->
+    <script type='text/javascript'>
+    //<![CDATA[
+    (function() {
+      try {
+        if (localStorage.getItem("bs_theme_mode") !== "light") {
+          document.documentElement.classList.add("bs-dark");
+        }
+      } catch (e) {
+        document.documentElement.classList.add("bs-dark");
+      }
+    })();
+    //]]>
+    </script>
+
+    <b:skin><![CDATA[/*
+-----------------------------------------------
+Blogger Template Style
+Name:     Simple 002
+Designer: Yohanes Budi Satrio
+URL:      https://buku-saku-saya.blogspot.com/
+----------------------------------------------- */
+
+/* Variable definitions
+   ====================
+   <Variable name="keycolor" description="Main Color" type="color" default="#66bbdd" value="#ffffff"/>
+
+   <Group description="Page Text" selector="body">
+     <Variable name="body.font" description="Font" type="font"
+         default="normal normal 12px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 12px &#39;Trebuchet MS&#39;, Trebuchet, Verdana, sans-serif"/>
+     <Variable name="body.text.color" description="Text Color" type="color" default="#222222" value="#666666"/>
+   </Group>
+
+   <Group description="Backgrounds" selector=".body-fauxcolumns-outer">
+     <Variable name="body.background.color" description="Outer Background" type="color" default="#66bbdd" value="#ffffff"/>
+     <Variable name="content.background.color" description="Main Background" type="color" default="#ffffff" value="#ffffff"/>
+     <Variable name="header.background.color" description="Header Background" type="color" default="transparent" value="transparent"/>
+   </Group>
+
+   <Group description="Links" selector=".main-outer">
+     <Variable name="link.color" description="Link Color" type="color" default="#2288bb" value="#2288bb"/>
+     <Variable name="link.visited.color" description="Visited Color" type="color" default="#888888" value="#888888"/>
+     <Variable name="link.hover.color" description="Hover Color" type="color" default="#33aaff" value="#33aaff"/>
+   </Group>
+
+   <Group description="Blog Title" selector=".header h1">
+     <Variable name="header.font" description="Font" type="font"
+         default="normal normal 60px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 40px &#39;Trebuchet MS&#39;,Trebuchet,Verdana,sans-serif"/>
+     <Variable name="header.text.color" description="Title Color" type="color" default="#3399bb" value="#000000"/>
+   </Group>
+
+   <Group description="Blog Description" selector=".header .description">
+     <Variable name="description.text.color" description="Description Color" type="color"
+         default="#777777" value="#000000"/>
+   </Group>
+
+   <Group description="Tabs Text" selector=".tabs-inner .widget li a">
+     <Variable name="tabs.font" description="Font" type="font"
+         default="normal normal 14px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 12px &#39;Trebuchet MS&#39;, Trebuchet, Verdana, sans-serif"/>
+     <Variable name="tabs.text.color" description="Text Color" type="color" default="#999999" value="#000000"/>
+     <Variable name="tabs.selected.text.color" description="Selected Color" type="color" default="#000000" value="#000000"/>
+   </Group>
+
+   <Group description="Tabs Background" selector=".tabs-outer .PageList">
+     <Variable name="tabs.background.color" description="Background Color" type="color" default="#f5f5f5" value="transparent"/>
+     <Variable name="tabs.selected.background.color" description="Selected Color" type="color" default="#eeeeee" value="#eeeeee"/>
+   </Group>
+
+   <Group description="Post Title" selector="h3.post-title, .comments h4">
+     <Variable name="post.title.font" description="Font" type="font"
+         default="normal normal 22px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal normal 22px &#39;Trebuchet MS&#39;,Trebuchet,Verdana,sans-serif"/>
+   </Group>
+
+   <Group description="Date Header" selector=".date-header">
+     <Variable name="date.header.color" description="Text Color" type="color"
+         default="$(body.text.color)" value="#ffffff"/>
+     <Variable name="date.header.background.color" description="Background Color" type="color"
+         default="transparent" value="#bbbbbb"/>
+     <Variable name="date.header.font" description="Text Font" type="font"
+         default="normal bold 11px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal bold 11px Arial, Tahoma, Helvetica, FreeSans, sans-serif"/>
+     <Variable name="date.header.padding" description="Date Header Padding" type="string" default="inherit" value="0.4em"/>
+     <Variable name="date.header.letterspacing" description="Date Header Letter Spacing" type="string" default="inherit" value="3px"/>
+     <Variable name="date.header.margin" description="Date Header Margin" type="string" default="inherit" value="inherit"/>
+   </Group>
+
+   <Group description="Post Footer" selector=".post-footer">
+     <Variable name="post.footer.text.color" description="Text Color" type="color" default="#666666" value="#666666"/>
+     <Variable name="post.footer.background.color" description="Background Color" type="color"
+         default="#f9f9f9" value="#eeeeee"/>
+     <Variable name="post.footer.border.color" description="Shadow Color" type="color" default="#eeeeee" value="#eeeeee"/>
+   </Group>
+
+   <Group description="Gadgets" selector="h2">
+     <Variable name="widget.title.font" description="Title Font" type="font"
+         default="normal bold 11px Arial, Tahoma, Helvetica, FreeSans, sans-serif" value="normal bold 11px &#39;Trebuchet MS&#39;,Trebuchet,Verdana,sans-serif"/>
+     <Variable name="widget.title.text.color" description="Title Color" type="color" default="#000000" value="#000000"/>
+     <Variable name="widget.alternate.text.color" description="Alternate Color" type="color" default="#999999" value="#999999"/>
+   </Group>
+
+   <Group description="Images" selector=".main-inner">
+     <Variable name="image.background.color" description="Background Color" type="color" default="#ffffff" value="#ffffff"/>
+     <Variable name="image.border.color" description="Border Color" type="color" default="#eeeeee" value="#eeeeee"/>
+     <Variable name="image.text.color" description="Caption Text Color" type="color" default="$(body.text.color)" value="#666666"/>
+   </Group>
+
+   <Group description="Accents" selector=".content-inner">
+     <Variable name="body.rule.color" description="Separator Line Color" type="color" default="#eeeeee" value="transparent"/>
+     <Variable name="tabs.border.color" description="Tabs Border Color" type="color" default="$(body.rule.color)" value="#dddddd"/>
+   </Group>
+
+   <Variable name="body.background" description="Body Background" type="background"
+       color="$(body.background.color)" default="$(color) none repeat scroll top left" value="$(color) none repeat scroll top left"/>
+   <Variable name="body.background.override" description="Body Background Override" type="string" default="" value=""/>
+
+   <Variable name="body.background.gradient.cap" description="Body Gradient Cap" type="url"
+       default="url(https://resources.blogblog.com/blogblog/data/1kt/simple/gradients_light.png)" value="none"/>
+   <Variable name="body.background.gradient.tile" description="Body Gradient Tile" type="url"
+       default="url(https://resources.blogblog.com/blogblog/data/1kt/simple/body_gradient_tile_light.png)" value="none"/>
+
+   <Variable name="content.background.color.selector" description="Content Background Color Selector" type="string" default=".content-inner" value=".content-inner"/>
+   <Variable name="content.padding" description="Content Padding" type="length" default="10px" min="0" max="100px" value="10px"/>
+   <Variable name="content.padding.horizontal" description="Content Horizontal Padding" type="length" default="$(content.padding)" min="0" max="100px" value="40px"/>
+   <Variable name="content.shadow.spread" description="Content Shadow Spread" type="length" default="40px" min="0" max="100px" value="0"/>
+   <Variable name="content.shadow.spread.webkit" description="Content Shadow Spread (WebKit)" type="length" default="5px" min="0" max="100px" value="0"/>
+   <Variable name="content.shadow.spread.ie" description="Content Shadow Spread (IE)" type="length" default="10px" min="0" max="100px" value="0"/>
+
+   <Variable name="main.border.width" description="Main Border Width" type="length" default="0" min="0" max="10px" value="0"/>
+
+   <Variable name="header.background.gradient" description="Header Gradient" type="url" default="none" value="none"/>
+   <Variable name="header.shadow.offset.left" description="Header Shadow Offset Left" type="length" default="-1px" min="-50px" max="50px" value="0"/>
+   <Variable name="header.shadow.offset.top" description="Header Shadow Offset Top" type="length" default="-1px" min="-50px" max="50px" value="0"/>
+   <Variable name="header.shadow.spread" description="Header Shadow Spread" type="length" default="1px" min="0" max="100px" value="0"/>
+   <Variable name="header.padding" description="Header Padding" type="length" default="30px" min="0" max="100px" value="0"/>
+
+   <Variable name="header.border.size" description="Header Border Size" type="length" default="1px" min="0" max="10px" value="1px"/>
+   <Variable name="header.bottom.border.size" description="Header Bottom Border Size" type="length" default="$(header.border.size)" min="0" max="10px" value="0"/>
+   <Variable name="header.border.horizontalsize" description="Header Horizontal Border Size" type="length" default="0" min="0" max="10px" value="1px"/>
+
+   <Variable name="description.text.size" description="Description Text Size" type="string" default="140%" value="18px"/>
+
+   <Variable name="tabs.margin.top" description="Tabs Margin Top" type="length" default="0" min="0" max="100px" value="0"/>
+   <Variable name="tabs.margin.side" description="Tabs Side Margin" type="length" default="30px" min="0" max="100px" value="30px"/>
+   <Variable name="tabs.background.gradient" description="Tabs Background Gradient" type="url"
+       default="url(https://resources.blogblog.com/blogblog/data/1kt/simple/gradients_light.png)" value="none"/>
+   <Variable name="tabs.border.width" description="Tabs Border Width" type="length" default="1px" min="0" max="10px" value="1px"/>
+   <Variable name="tabs.bevel.border.width" description="Tabs Bevel Border Width" type="length" default="1px" min="0" max="10px" value="1px"/>
+
+   <Variable name="post.margin.bottom" description="Post Bottom Margin" type="length" default="25px" min="0" max="100px" value="45px"/>
+
+   <Variable name="image.border.small.size" description="Image Border Small Size" type="length" default="2px" min="0" max="10px" value="2px"/>
+   <Variable name="image.border.large.size" description="Image Border Large Size" type="length" default="5px" min="0" max="10px" value="5px"/>
+
+   <Variable name="page.width.selector" description="Page Width Selector" type="string" default=".region-inner" value=".region-inner"/>
+   <Variable name="page.width" description="Page Width" type="string" default="auto" value="auto"/>
+
+   <Variable name="main.section.margin" description="Main Section Margin" type="length" default="15px" min="0" max="100px" value="1em"/>
+   <Variable name="main.padding" description="Main Padding" type="length" default="15px" min="0" max="100px" value="0"/>
+   <Variable name="main.padding.top" description="Main Padding Top" type="length" default="10px" min="0" max="100px" value="10px"/>
+   <Variable name="main.padding.bottom" description="Main Padding Bottom" type="length" default="30px" min="0" max="100px" value="35px"/>
+
+   <Variable name="paging.background"
+       color="$(content.background.color)"
+       description="Background of blog paging area" type="background"
+       default="transparent none no-repeat scroll top center" value="transparent url(https://resources.blogblog.com/blogblog/data/1kt/simple/paging_dot.png) repeat-x scroll top center"/>
+
+   <Variable name="footer.bevel" description="Bevel border length of footer" type="length" default="0" min="0" max="10px" value="1px"/>
+
+   <Variable name="mobile.background.overlay" description="Mobile Background Overlay" type="string"
+       default="transparent none repeat scroll top left" value="transparent none repeat scroll top left"/>
+   <Variable name="mobile.background.size" description="Mobile Background Size" type="string" default="auto" value="auto"/>
+   <Variable name="mobile.button.color" description="Mobile Button Color" type="color" default="#ffffff" value="#ffffff"/>
+
+   <Variable name="startSide" description="Side where text starts in blog language" type="automatic" default="left"/>
+   <Variable name="endSide" description="Side where text ends in blog language" type="automatic" default="right"/>
+*/
+
+/* Content
+----------------------------------------------- */
+body {
+  font: $(body.font);
+  color: $(body.text.color);
+  background: $(body.background);
+  padding: 0 $(content.shadow.spread) $(content.shadow.spread) $(content.shadow.spread);
+  $(body.background.override)
+}
+
+html body $(page.width.selector) {
+  min-width: 0;
+  max-width: 100%;
+  width: $(page.width);
+}
+
+h2 {
+  font-size: 22px;
+}
+
+a:link {
+  text-decoration:none;
+  color: $(link.color);
+}
+
+a:visited {
+  text-decoration:none;
+  color: $(link.visited.color);
+}
+
+a:hover {
+  text-decoration:underline;
+  color: $(link.hover.color);
+}
+
+.body-fauxcolumn-outer .fauxcolumn-inner {
+  background: transparent $(body.background.gradient.tile) repeat scroll top left;
+  _background-image: none;
+}
+
+.body-fauxcolumn-outer .cap-top {
+  position: absolute;
+  z-index: 1;
+  height: 400px;
+  width: 100%;
+}
+
+.body-fauxcolumn-outer .cap-top .cap-left {
+  width: 100%;
+  background: transparent $(body.background.gradient.cap) repeat-x scroll top left;
+  _background-image: none;
+}
+
+.content-outer {
+  -moz-box-shadow: 0 0 $(content.shadow.spread) rgba(0, 0, 0, .15);
+  -webkit-box-shadow: 0 0 $(content.shadow.spread.webkit) rgba(0, 0, 0, .15);
+  -goog-ms-box-shadow: 0 0 $(content.shadow.spread.ie) #333333;
+  box-shadow: 0 0 $(content.shadow.spread) rgba(0, 0, 0, .15);
+
+  margin-bottom: 1px;
+}
+
+.content-inner {
+  padding: $(content.padding) $(content.padding.horizontal);
+}
+
+$(content.background.color.selector) {
+  background-color: $(content.background.color);
+}
+
+/* Header (Sticky di Atas + Anti Tumpang Tindih & Ikon Rapi Tidak Pecah)
+----------------------------------------------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 99990;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+header.is-scrolled {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+body#layout header {
+  position: static !important;
+  z-index: auto !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.header-outer {
+  background: $(header.background.color) $(header.background.gradient) repeat-x scroll 0 -400px;
+  _background-image: none;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 8px 0 10px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.header-inner .header {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.header-inner #header-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.header-inner .header-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
+.header-inner .header-icon-img {
+  width: 36px;
+  height: 36px;
+  max-width: none !important;
+  object-fit: contain;
+  display: block;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  -moz-box-shadow: none !important;
+}
+
+.header-inner .header-text-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.Header h1 {
+  font: $(header.font);
+  color: $(header.text.color);
+  text-shadow: $(header.shadow.offset.left) $(header.shadow.offset.top) $(header.shadow.spread) rgba(0, 0, 0, .2);
+  margin: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.Header h1 a {
+  color: $(header.text.color);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.Header .description {
+  font-size: $(description.text.size);
+  color: $(description.text.color);
+  margin: 2px 0 0 0;
+  line-height: 1.3;
+}
+
+.header-inner .Header .titlewrapper {
+  padding: 0;
+}
+
+.header-inner .Header .descriptionwrapper {
+  padding: 0;
+}
+
+@media (max-width: 600px) {
+  .Header h1 {
+    font-size: 22px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .Header .description {
+    font-size: 13px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-inner {
+    gap: 8px;
+  }
+  .header-inner #header-inner {
+    gap: 8px;
+  }
+  .header-inner .header-icon-img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Tabs
+----------------------------------------------- */
+.tabs-outer {
+  display: none;
+}
+
+/* Columns
+----------------------------------------------- */
+.main-outer {
+  border-top: $(main.border.width) solid $(body.rule.color);
+}
+
+.fauxcolumn-left-outer .fauxcolumn-inner {
+  border-right: 1px solid $(body.rule.color);
+}
+
+.fauxcolumn-right-outer .fauxcolumn-inner {
+  border-left: 1px solid $(body.rule.color);
+}
+
+/* Headings
+----------------------------------------------- */
+div.widget > h2,
+div.widget h2.title {
+  margin: 0 0 1em 0;
+
+  font: $(widget.title.font);
+  color: $(widget.title.text.color);
+}
+
+/* Widgets
+----------------------------------------------- */
+.widget .zippy {
+  color: $(widget.alternate.text.color);
+  text-shadow: 2px 2px 1px rgba(0, 0, 0, .1);
+}
+
+.widget .popular-posts ul {
+  list-style: none;
+}
+
+/* Posts
+----------------------------------------------- */
+h2.date-header {
+  font: $(date.header.font);
+  margin: 0 0 8px 0;
+}
+
+.date-header span {
+  background-color: $(date.header.background.color);
+  color: $(date.header.color);
+  padding: $(date.header.padding);
+  letter-spacing: $(date.header.letterspacing);
+  margin: $(date.header.margin);
+}
+
+.main-inner {
+  padding-top: 10px;
+  padding-bottom: $(main.padding.bottom);
+}
+
+.main-inner .column-center-inner {
+  padding: 0 $(main.padding);
+}
+
+.main-inner .column-center-inner .section {
+  margin: 0 $(main.section.margin);
+}
+
+.post {
+  margin: 0 0 $(post.margin.bottom) 0;
+}
+
+h3.post-title, .comments h4 {
+  font: $(post.title.font);
+  margin: .35em 0 0;
+}
+
+.post-body {
+  font-size: 110%;
+  line-height: 1.4;
+  position: relative;
+}
+
+.post-body img, .post-body .tr-caption-container, .Profile img, .Image img,
+.BlogList .item-thumbnail img {
+  padding: $(image.border.small.size);
+
+  background: $(image.background.color);
+  border: 1px solid $(image.border.color);
+
+  -moz-box-shadow: 1px 1px 5px rgba(0, 0, 0, .1);
+  -webkit-box-shadow: 1px 1px 5px rgba(0, 0, 0, .1);
+  box-shadow: 1px 1px 5px rgba(0, 0, 0, .1);
+}
+
+.post-body img, .post-body .tr-caption-container {
+  padding: $(image.border.large.size);
+}
+
+.post-body .tr-caption-container {
+  color: $(image.text.color);
+}
+
+.post-body .tr-caption-container img {
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  -moz-box-shadow: 0 0 0 rgba(0, 0, 0, .1);
+  -webkit-box-shadow: 0 0 0 rgba(0, 0, 0, .1);
+  box-shadow: 0 0 0 rgba(0, 0, 0, .1);
+}
+
+.post-header {
+  margin: 0 0 0.75em;
+
+  line-height: 1.6;
+  font-size: 90%;
+}
+
+.post-footer {
+  margin: 20px -2px 0;
+  padding: 5px 10px;
+
+  color: $(post.footer.text.color);
+  background-color: $(post.footer.background.color);
+  border-bottom: 1px solid $(post.footer.border.color);
+
+  line-height: 1.6;
+  font-size: 90%;
+}
+
+#comments .comment-author {
+  padding-top: 1.5em;
+
+  border-top: 1px solid $(body.rule.color);
+  background-position: 0 1.5em;
+}
+
+#comments .comment-author:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.avatar-image-container {
+  margin: .2em 0 0;
+}
+
+#comments .avatar-image-container img {
+  border: 1px solid $(image.border.color);
+}
+
+/* Comments
+----------------------------------------------- */
+.comments .comments-content .icon.blog-author {
+  background-repeat: no-repeat;
+  background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEgAACxIB0t1+/AAAAAd0SU1FB9sLFwMeCjjhcOMAAAD+SURBVDjLtZSvTgNBEIe/WRRnm3U8RC1neQdsm1zSBIU9VVF1FkUguQQsD9ITmD7ECZIJSE4OZo9stoVjC/zc7ky+zH9hXwVwDpTAWWLrgS3QAe8AZgaAJI5zYAmc8r0G4AHYHQKVwII8PZrZFsBFkeRCABYiMh9BRUhnSkPTNCtVXYXURi1FpBDgArj8QU1eVXUzfnjv7yP7kwu1mYrkWlU33vs1QNu2qU8pwN0UpKoqokjWwCztrMuBhEhmh8bD5UDqur75asbcX0BGUB9/HAMB+r32hznJgXy2v0sGLBcyAJ1EK3LFcbo1s91JeLwAbwGYu7TP/3ZGfnXYPgAVNngtqatUNgAAAABJRU5ErkJggg==);
+}
+
+.comments .comments-content .loadmore a {
+  border-top: 1px solid $(widget.alternate.text.color);
+  border-bottom: 1px solid $(widget.alternate.text.color);
+}
+
+.comments .comment-thread.inline-thread {
+  background-color: $(post.footer.background.color);
+}
+
+.comments .continue {
+  border-top: 2px solid $(widget.alternate.text.color);
+}
+
+/* Accents
+---------------------------------------------- */
+.section-columns td.columns-cell {
+  border-$startSide: 1px solid $(body.rule.color);
+}
+
+.blog-pager {
+  background: $(paging.background);
+}
+
+.blog-pager-older-link, .home-link,
+.blog-pager-newer-link {
+  background-color: $(content.background.color);
+  padding: 5px;
+}
+
+.footer-outer {
+  border-top: $(footer.bevel) dashed #bbbbbb;
+}
+
+/* Mobile
+----------------------------------------------- */
+body.mobile  {
+  background-size: $(mobile.background.size);
+}
+
+.mobile .body-fauxcolumn-outer {
+  background: $(mobile.background.overlay);
+}
+
+.mobile .body-fauxcolumn-outer .cap-top {
+  background-size: 100% auto;
+}
+
+.mobile .content-outer {
+  -webkit-box-shadow: 0 0 3px rgba(0, 0, 0, .15);
+  box-shadow: 0 0 3px rgba(0, 0, 0, .15);
+}
+
+.mobile .tabs-inner .widget ul {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.mobile .post {
+  margin: 0;
+}
+
+.mobile .main-inner .column-center-inner .section {
+  margin: 0;
+}
+
+.mobile .date-header span {
+  padding: 0.1em 10px;
+  margin: 0 -10px;
+}
+
+.mobile h3.post-title {
+  margin: 0;
+}
+
+.mobile .blog-pager {
+  background: transparent none no-repeat scroll top center;
+}
+
+.mobile .footer-outer {
+  border-top: none;
+}
+
+.mobile .main-inner, .mobile .footer-inner {
+  background-color: $(content.background.color);
+}
+
+.mobile-index-contents {
+  color: $(body.text.color);
+}
+
+.mobile-link-button {
+  background-color: $(link.color);
+}
+
+.mobile-link-button a:link, .mobile-link-button a:visited {
+  color: $(mobile.button.color);
+}
+
+.mobile .tabs-inner .section:first-child {
+  border-top: none;
+}
+
+.mobile .tabs-inner .PageList .widget-content {
+  background-color: $(tabs.selected.background.color);
+  color: $(tabs.selected.text.color);
+  border-top: $(tabs.border.width) solid $(tabs.border.color);
+  border-bottom: $(tabs.border.width) solid $(tabs.border.color);
+}
+
+.mobile .tabs-inner .PageList .widget-content .pagelist-arrow {
+  border-$startSide: 1px solid $(tabs.border.color);
+}
+
+/* Menyembunyikan Tanggal dan Judul Postingan Secara Paksa (Semua Perangkat) */
+h2.date-header,
+h3.post-title,
+.post-title,
+.date-header,
+.mobile h3.post-title,
+.mobile .date-header,
+.mobile-date-outer,
+.mobile-index-title,
+.date-outer .date-header,
+.date-posts h3.post-title,
+.mobile-post-outer h3,
+.mobile .post-outer h3.post-title,
+.mobile .date-outer h2.date-header {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Menyembunyikan Tombol Share */
+.post-share-buttons { 
+    display: none !important; 
+}
+
+/* Menyembunyikan Beranda, Garis Putus-putus, dan Navigasi Pager */
+#blog-pager, .blog-pager, .feed-links { 
+    display: none !important; 
+}
+
+/* Menyembunyikan Tulisan "Diberdayakan oleh Blogger" dan Garis di atasnya */
+#Attribution1 { 
+    display: none !important; 
+}
+.footer-outer { 
+    border-top: none !important; 
+}
+
+/* Menyamakan font Navigasi Halaman dengan teks Kunjungan */
+#PageList1 ul li a {
+    font-family: "Trebuchet MS", Trebuchet, Verdana, sans-serif !important;
+    font-size: 20px !important;
+    font-weight: bold !important;
+    color: #666666 !important;
+}
+
+/* Membuat Navigasi Halaman bersusun ke bawah */
+#PageList1 ul li {
+    display: block !important;
+    float: none !important;
+    margin-bottom: 8px;
+}
+
+/* Membuat Arsip Blog (Bulan) dan Label bersusun ke bawah (vertikal) */
+#BlogArchive1 ul,
+#Label1 ul {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin: 0 !important;
+}
+
+#BlogArchive1 ul li,
+#Label1 ul li {
+    display: block !important;
+    float: none !important;
+    width: 100% !important;
+    margin-bottom: 6px !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+/* Mengatur tampilan judul widget Bulan dan Label agar tampil jelas */
+#BlogArchive1 h2,
+#Label1 h2,
+.tabs .widget h2 {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+    font-family: "Trebuchet MS", Trebuchet, Verdana, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: bold !important;
+    color: #333333 !important;
+    margin: 0 0 8px 0 !important;
+    padding: 0 !important;
+    text-transform: none !important;
+}
+
+/* Dropdown Mobile untuk Bulan & Kategori */
+.mobile-dropdown-nav {
+    display: none;
+    width: 100%;
+    padding: 8px 10px;
+    font-family: "Trebuchet MS", Trebuchet, Verdana, sans-serif;
+    font-size: 14px;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+    #BlogArchive1 .widget-content > div,
+    #BlogArchive1 ul.flat,
+    #Label1 .widget-content > ul,
+    #Label1 .label-widget-content > span,
+    #Label1 .label-widget-content > ul {
+        display: none !important;
+    }
+
+    .mobile-dropdown-nav {
+        display: block !important;
+    }
+}
+
+body.mobile #BlogArchive1 .widget-content > div,
+body.mobile #BlogArchive1 ul.flat,
+body.mobile #Label1 .widget-content > ul,
+body.mobile #Label1 .label-widget-content > span,
+body.mobile #Label1 .label-widget-content > ul {
+    display: none !important;
+}
+
+body.mobile .mobile-dropdown-nav {
+    display: block !important;
+}
+
+/* =================================================
+   1. LENIS SMOOTH SCROLL
+   ================================================= */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* =================================================
+   2. ADAPTIVE MAGNETIC BOX CURSOR (DESKTOP ONLY)
+   ================================================= */
+html.custom-cursor-active,
+html.custom-cursor-active a,
+html.custom-cursor-active button,
+html.custom-cursor-active input[type="submit"],
+html.custom-cursor-active input[type="button"],
+html.custom-cursor-active [role="button"],
+html.custom-cursor-active [data-cursor] {
+  cursor: none !important;
+}
+
+html.custom-cursor-active input[type="text"],
+html.custom-cursor-active input[type="search"],
+html.custom-cursor-active input[type="email"],
+html.custom-cursor-active textarea,
+html.custom-cursor-active select {
+  cursor: text !important;
+}
+
+#bs-cursor-box,
+#bs-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2147483646;
+  opacity: 0;
+  will-change: transform, width, height, border-radius, opacity;
+}
+
+#bs-cursor-box {
+  box-sizing: border-box;
+  border: 1.5px solid rgba(34, 136, 187, 0.78);
+  background: rgba(34, 136, 187, 0.08);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+  transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#bs-cursor-box.is-visible {
+  opacity: 1;
+}
+
+#bs-cursor-box.is-hidden {
+  opacity: 0 !important;
+}
+
+#bs-cursor-box.is-snap {
+  border-color: rgba(34, 136, 187, 0.92);
+  background: rgba(34, 136, 187, 0.12);
+  box-shadow: 0 4px 14px rgba(34, 136, 187, 0.18);
+}
+
+#bs-cursor-box.is-card {
+  border-color: rgba(34, 136, 187, 0.65);
+  background: rgba(34, 136, 187, 0.04);
+  box-shadow: 0 8px 24px rgba(34, 136, 187, 0.12);
+}
+
+#bs-cursor-box.is-input {
+  border-color: rgba(34, 136, 187, 0.85);
+  background: transparent;
+}
+
+#bs-cursor-box.is-pressed {
+  background: rgba(34, 136, 187, 0.22);
+  border-color: #2288bb;
+}
+
+#bs-cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #2288bb;
+  transition: opacity 0.18s ease, transform 0.15s ease;
+}
+
+#bs-cursor-dot.is-visible {
+  opacity: 1;
+}
+
+#bs-cursor-dot.is-hidden {
+  opacity: 0 !important;
+}
+
+/* =================================================
+   3. DARK MODE - SANDBLASTED GLASS & SUNBLAST GLOW
+      (Aktif khusus saat html.bs-dark; Light tetap bawaan)
+   ================================================= */
+html.bs-dark {
+  color-scheme: dark;
+  background-color: #060b16 !important;
+}
+
+html.bs-dark body:not(#layout) {
+  background: #060b16 !important;
+  color: #dbe4f0 !important;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Lapisan Ambient Sunblast Glow (Radial Light Flares) */
+html.bs-dark body:not(#layout)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 68% 55% at 12% 8%, rgba(245, 158, 11, 0.18) 0%, rgba(234, 88, 12, 0.06) 42%, transparent 72%),
+    radial-gradient(ellipse 60% 52% at 88% 18%, rgba(56, 189, 248, 0.20) 0%, rgba(37, 99, 235, 0.08) 45%, transparent 74%),
+    radial-gradient(ellipse 64% 58% at 78% 88%, rgba(251, 191, 36, 0.14) 0%, rgba(180, 83, 9, 0.04) 48%, transparent 76%),
+    radial-gradient(ellipse 55% 50% at 18% 82%, rgba(14, 165, 233, 0.14) 0%, transparent 70%),
+    linear-gradient(155deg, #050914 0%, #0b1326 48%, #070d1b 100%);
+}
+
+/* Lapisan Tekstur Butiran Sandblasted Glass (Noise Grain) */
+html.bs-dark body:not(#layout)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+html.bs-dark body:not(#layout) .content,
+html.bs-dark body:not(#layout) .content-outer {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html.bs-dark body:not(#layout) .content-inner,
+html.bs-dark body:not(#layout) .body-fauxcolumn-outer,
+html.bs-dark body:not(#layout) .body-fauxcolumn-outer .fauxcolumn-inner,
+html.bs-dark body:not(#layout) .content-fauxcolumn-outer,
+html.bs-dark body:not(#layout) .fauxcolumn-inner,
+html.bs-dark body:not(#layout) .mobile .main-inner,
+html.bs-dark body:not(#layout) .mobile .footer-inner {
+  background: transparent !important;
+}
+
+/* Header Sandblasted Glass (Sticky) */
+html.bs-dark body:not(#layout) header {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding-top: 6px;
+  box-shadow: none !important;
+}
+
+html.bs-dark body:not(#layout) .header-inner {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.085) 0%, rgba(15, 23, 42, 0.68) 100%) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top-color: rgba(255, 255, 255, 0.22) !important;
+  border-radius: 16px;
+  padding: 10px 16px !important;
+  margin-bottom: 14px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+html.bs-dark body:not(#layout) header.is-scrolled .header-inner {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.88) 0%, rgba(10, 17, 34, 0.92) 100%) !important;
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+html.bs-dark body:not(#layout) .Header h1,
+html.bs-dark body:not(#layout) .Header h1 a {
+  color: #f8fafc !important;
+  text-shadow: 0 2px 14px rgba(56, 189, 248, 0.25);
+}
+
+html.bs-dark body:not(#layout) .Header .description {
+  color: #cbd5e1 !important;
+}
+
+/* Kartu Postingan, Sidebar Widget & Widget Mobile Drawer (3D Sandblasted Glass) */
+html.bs-dark body:not(#layout) .post,
+html.bs-dark body:not(#layout) .column-custom-right .widget,
+html.bs-dark body:not(#layout) #bs-mobile-drawer-widgets .widget {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(15, 23, 42, 0.58) 55%, rgba(10, 17, 34, 0.72) 100%) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-top-color: rgba(255, 255, 255, 0.20) !important;
+  border-left-color: rgba(255, 255, 255, 0.16) !important;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html.bs-dark body:not(#layout) .column-custom-right .widget,
+html.bs-dark body:not(#layout) #bs-mobile-drawer-widgets .widget {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+html.bs-dark body:not(#layout) .post:hover,
+html.bs-dark body:not(#layout) .column-custom-right .widget:hover,
+html.bs-dark body:not(#layout) #bs-mobile-drawer-widgets .widget:hover {
+  border-color: rgba(251, 191, 36, 0.28) !important;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.52),
+    0 0 24px rgba(56, 189, 248, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+html.bs-dark body:not(#layout) .post-body,
+html.bs-dark body:not(#layout) .post-body p,
+html.bs-dark body:not(#layout) .post-body li,
+html.bs-dark body:not(#layout) .mobile-index-contents {
+  color: #e2e8f0 !important;
+}
+
+html.bs-dark body:not(#layout) h1,
+html.bs-dark body:not(#layout) h2,
+html.bs-dark body:not(#layout) h3,
+html.bs-dark body:not(#layout) h4,
+html.bs-dark body:not(#layout) #BlogArchive1 h2,
+html.bs-dark body:not(#layout) #Label1 h2,
+html.bs-dark body:not(#layout) .tabs .widget h2,
+html.bs-dark body:not(#layout) div.widget > h2,
+html.bs-dark body:not(#layout) div.widget h2.title {
+  color: #f8fafc !important;
+}
+
+html.bs-dark body:not(#layout) a:link {
+  color: #38bdf8 !important;
+}
+
+html.bs-dark body:not(#layout) a:visited {
+  color: #93c5fd !important;
+}
+
+html.bs-dark body:not(#layout) a:hover {
+  color: #fbbf24 !important;
+}
+
+html.bs-dark body:not(#layout) #PageList1 ul li a,
+html.bs-dark body:not(#layout) #Stats1 div {
+  color: #e2e8f0 !important;
+}
+
+html.bs-dark body:not(#layout) .post-footer {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-radius: 10px;
+  color: #cbd5e1 !important;
+  margin: 18px 0 0 0;
+  padding: 8px 12px;
+}
+
+html.bs-dark body:not(#layout) .post-body img,
+html.bs-dark body:not(#layout) .post-body .tr-caption-container {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #cbd5e1 !important;
+  border-radius: 10px;
+}
+
+html.bs-dark body:not(#layout) input[type="text"],
+html.bs-dark body:not(#layout) input[type="search"],
+html.bs-dark body:not(#layout) input[type="email"],
+html.bs-dark body:not(#layout) textarea,
+html.bs-dark body:not(#layout) select,
+html.bs-dark body:not(#layout) .mobile-dropdown-nav {
+  background: rgba(15, 23, 42, 0.78) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 8px;
+}
+
+html.bs-dark body:not(#layout) input[type="submit"],
+html.bs-dark body:not(#layout) .gsc-search-button input {
+  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+html.bs-dark body:not(#layout) .comments .comment-thread.inline-thread {
+  background-color: rgba(15, 23, 42, 0.55) !important;
+  border-radius: 10px;
+}
+
+/* Penyesuaian Warna Kursor Magnetik pada Mode Dark */
+html.bs-dark #bs-cursor-box {
+  border-color: rgba(251, 191, 36, 0.85);
+  background: rgba(56, 189, 248, 0.10);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+html.bs-dark #bs-cursor-box.is-snap {
+  border-color: rgba(56, 189, 248, 0.95);
+  background: rgba(56, 189, 248, 0.16);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
+}
+
+html.bs-dark #bs-cursor-box.is-card {
+  border-color: rgba(251, 191, 36, 0.72);
+  background: rgba(251, 191, 36, 0.05);
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.16);
+}
+
+html.bs-dark #bs-cursor-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.75);
+}
+
+/* =================================================
+   4. HEADER ACTIONS (DARK/LIGHT, AKSESIBILITAS, TOP/BOTTOM)
+      & MOBILE DRAWER
+   ================================================= */
+.bs-header-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+  font-family: "Trebuchet MS", Trebuchet, Verdana, sans-serif;
+}
+
+.bs-scroll-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bs-hdr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e293b;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.bs-hdr-btn:hover {
+  transform: translateY(-1px);
+  border-color: #2288bb;
+  color: #2288bb;
+  box-shadow: 0 6px 16px rgba(34, 136, 187, 0.20);
+}
+
+.bs-hdr-btn.is-active {
+  background: #2288bb;
+  color: #ffffff;
+  border-color: #2288bb;
+}
+
+.bs-hdr-btn.is-hidden {
+  display: none !important;
+}
+
+.bs-hdr-btn svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.bs-hdr-btn i.bi {
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html.bs-dark .bs-hdr-btn {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.84) 0%, rgba(15, 23, 42, 0.92) 100%);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+html.bs-dark .bs-hdr-btn:hover {
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #fbbf24;
+  box-shadow: 0 8px 20px rgba(251, 191, 36, 0.18);
+}
+
+html.bs-dark .bs-hdr-btn.is-active {
+  background: linear-gradient(135deg, #0284c7 0%, #f59e0b 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Visibilitas Desktop vs Mobile */
+.bs-desktop-only {
+  display: inline-flex;
+}
+
+.bs-mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bs-desktop-only {
+    display: none !important;
+  }
+  .bs-mobile-only {
+    display: inline-flex !important;
+  }
+  .bs-header-actions {
+    gap: 6px;
+  }
+  .bs-scroll-nav {
+    gap: 5px;
+  }
+  .bs-hdr-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  .bs-hdr-btn i.bi {
+    font-size: 16px;
+  }
+  /* Di mobile view, widget bawaan dipindah ke dalam Mobile Drawer */
+  body:not(#layout) .main-inner .column-custom-right {
+    display: none !important;
+  }
+}
+
+body.mobile .bs-desktop-only {
+  display: none !important;
+}
+
+body.mobile .bs-mobile-only {
+  display: inline-flex !important;
+}
+
+body.mobile:not(#layout) .main-inner .column-custom-right {
+  display: none !important;
+}
+
+/* Mobile Drawer (Sebelah Kanan / Lawan dari Header Text) */
+#bs-mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999950;
+  background: rgba(2, 6, 23, 0.48);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+#bs-mobile-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#bs-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 310px;
+  max-width: 86vw;
+  z-index: 999960;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.97);
+  color: #1e293b;
+  border-left: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: -12px 0 36px rgba(15, 23, 42, 0.22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-family: "Trebuchet MS", Trebuchet, Verdana, sans-serif;
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  overflow: hidden;
+}
+
+#bs-mobile-drawer.is-open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+html.bs-dark #bs-mobile-drawer {
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.95) 0%, rgba(6, 11, 22, 0.98) 100%);
+  color: #f1f5f9;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: -14px 0 42px rgba(0, 0, 0, 0.65);
+}
+
+.bs-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  background: linear-gradient(135deg, #1d4ed8 0%, #2288bb 100%);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+html.bs-dark .bs-drawer-header {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.42) 0%, rgba(245, 158, 11, 0.26) 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.bs-drawer-header strong {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.bs-drawer-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.bs-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.bs-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overscroll-behavior: contain;
+}
+
+/* Urutan 1 & 2 di dalam Mobile Drawer: Tombol Dark/Light & Tombol Menu Aksesibilitas */
+.bs-drawer-action-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.30);
+  background: rgba(248, 250, 252, 0.94);
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.bs-drawer-action-btn:hover {
+  border-color: #2288bb;
+  background: rgba(34, 136, 187, 0.08);
+}
+
+.bs-drawer-action-btn.is-active {
+  background: rgba(34, 136, 187, 0.14);
+  border-color: #2288bb;
+  color: #0369a1;
+}
+
+.bs-drawer-action-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bs-drawer-action-left svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.bs-drawer-action-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.14);
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.bs-drawer-action-btn.is-active .bs-drawer-action-status {
+  background: #2288bb;
+  color: #ffffff;
+}
+
+html.bs-dark .bs-drawer-action-btn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html.bs-dark .bs-drawer-action-btn:hover {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.50);
+}
+
+html.bs-dark .bs-drawer-action-btn.is-active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #fbbf24;
+  color: #fef08a;
+}
+
+html.bs-dark .bs-drawer-action-btn.is-active .bs-drawer-action-status {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+/* Urutan 3 di dalam Mobile Drawer: Widget Bawaan Blogspot */
+#bs-mobile-drawer-widgets {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#bs-mobile-drawer-widgets .section {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+#bs-mobile-drawer-widgets .widget {
+  margin: 0 0 12px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(248, 250, 252, 0.86);
+  box-sizing: border-box;
+}
+
+#bs-mobile-drawer-widgets .widget:last-child {
+  margin-bottom: 0;
+}
+
+#bs-mobile-drawer-widgets .gsc-search-box {
+  width: 100%;
+}
+
+#bs-mobile-drawer-widgets input.gsc-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Backdrop & Drawer Menu Aksesibilitas */
+#bs-a11y-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999985;
+  background: rgba(2, 6, 23, 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+#bs-a11y-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#bs-a11y-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: 350px;
+  max-width: calc(100vw - 32px);
+  z-index: 999990;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1e293b;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  font-family: "Trebuchet MS", Trebuchet, Verdana, sans-serif;
+  transform: translateX(calc(100% + 28px));
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  overflow: hidden;
+}
+
+#bs-a11y-panel.is-open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+html.bs-dark #bs-a11y-panel {
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.92) 0%, rgba(7, 12, 24, 0.96) 100%);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+ .bs-a11y-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  background: linear-gradient(135deg, #1d4ed8 0%, #2288bb 100%);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+html.bs-dark .bs-a11y-header {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.42) 0%, rgba(245, 158, 11, 0.26) 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.bs-a11y-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.bs-a11y-title-wrap > svg {
+  width: 36px !important;
+  height: 36px !important;
+  flex: 0 0 36px;
+  padding: 7px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: block;
+}
+
+.bs-a11y-title-wrap > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.bs-a11y-title-wrap strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bs-a11y-title-wrap small {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.3;
+  opacity: 0.88;
+  margin-top: 2px;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.bs-a11y-close {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.bs-a11y-close:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: scale(1.04);
+}
+
+.bs-a11y-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px;
+  overscroll-behavior: contain;
+}
+
+.bs-a11y-voice-bar {
+  display: none;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(34, 136, 187, 0.10);
+  border: 1px solid rgba(34, 136, 187, 0.25);
+}
+
+.bs-a11y-voice-bar.is-shown {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.bs-a11y-voice-bar button {
+  flex: 1 1 auto;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(34, 136, 187, 0.35);
+  background: #2288bb;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.bs-a11y-voice-bar button.bs-voice-stop {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.bs-a11y-voice-hint {
+  width: 100%;
+  font-size: 11px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.bs-a11y-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bs-a11y-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 8px;
+  min-height: 86px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(248, 250, 252, 0.92);
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.bs-a11y-item:hover {
+  border-color: #2288bb;
+  background: rgba(34, 136, 187, 0.08);
+}
+
+.bs-a11y-item.is-active {
+  background: rgba(34, 136, 187, 0.14);
+  border-color: #2288bb;
+  color: #0369a1;
+  box-shadow: inset 0 0 0 1px #2288bb;
+}
+
+html.bs-dark .bs-a11y-item {
+  background: rgba(255, 255, 255, 0.055);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.bs-dark .bs-a11y-item:hover {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+html.bs-dark .bs-a11y-item.is-active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #fbbf24;
+  color: #fef08a;
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.55);
+}
+
+.bs-a11y-item svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.bs-a11y-badge {
+  font-size: 10px;
+  font-weight: normal;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.16);
+  color: inherit;
+}
+
+.bs-a11y-item.is-active .bs-a11y-badge {
+  background: #2288bb;
+  color: #ffffff;
+}
+
+html.bs-dark .bs-a11y-item.is-active .bs-a11y-badge {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.bs-a11y-footer {
+  padding: 12px 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.24);
+  display: flex;
+  gap: 8px;
+}
+
+.bs-a11y-reset {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(220, 38, 38, 0.32);
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.bs-a11y-reset:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+html.bs-dark .bs-a11y-reset {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
+html.bs-dark .bs-a11y-reset:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+/* =================================================
+   5. EFEK FITUR AKSESIBILITAS (SAFE UNTUK POSITION FIXED)
+   ================================================= */
+/* Ukuran Teks */
+html.bs-a11y-text-1 .content { font-size: 112% !important; }
+html.bs-a11y-text-2 .content { font-size: 124% !important; }
+html.bs-a11y-text-3 .content { font-size: 136% !important; }
+
+/* Tinggi Baris */
+html.bs-a11y-lh-1 .content,
+html.bs-a11y-lh-1 .post-body { line-height: 1.75 !important; }
+html.bs-a11y-lh-2 .content,
+html.bs-a11y-lh-2 .post-body { line-height: 2.05 !important; }
+
+/* Spasi Teks */
+html.bs-a11y-ls-1 .content { letter-spacing: 0.05em !important; word-spacing: 0.1em !important; }
+html.bs-a11y-ls-2 .content { letter-spacing: 0.1em !important; word-spacing: 0.18em !important; }
+
+/* Skala Abu-abu (diterapkan ke .content agar fixed dock/cursor tidak rusak) */
+html.bs-a11y-grayscale .content,
+html.bs-a11y-grayscale .body-fauxcolumns {
+  filter: grayscale(100%) !important;
+  -webkit-filter: grayscale(100%) !important;
+}
+
+/* Kontras Tinggi */
+html.bs-a11y-contrast body:not(#layout),
+html.bs-a11y-contrast body:not(#layout) header,
+html.bs-a11y-contrast body:not(#layout) .content-inner,
+html.bs-a11y-contrast body:not(#layout) .header-inner,
+html.bs-a11y-contrast body:not(#layout) .post,
+html.bs-a11y-contrast body:not(#layout) .column-custom-right .widget,
+html.bs-a11y-contrast body:not(#layout) #bs-mobile-drawer,
+html.bs-a11y-contrast body:not(#layout) #bs-mobile-drawer-widgets .widget,
+html.bs-a11y-contrast body:not(#layout) .post-footer {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffee00 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html.bs-a11y-contrast body:not(#layout)::before,
+html.bs-a11y-contrast body:not(#layout)::after {
+  display: none !important;
+}
+
+html.bs-a11y-contrast body:not(#layout) h1,
+html.bs-a11y-contrast body:not(#layout) h2,
+html.bs-a11y-contrast body:not(#layout) h3,
+html.bs-a11y-contrast body:not(#layout) p,
+html.bs-a11y-contrast body:not(#layout) li,
+html.bs-a11y-contrast body:not(#layout) span {
+  color: #ffffff !important;
+}
+
+html.bs-a11y-contrast body:not(#layout) a,
+html.bs-a11y-contrast body:not(#layout) a * {
+  color: #ffee00 !important;
+  text-decoration: underline !important;
+}
+
+/* Sorot Tautan */
+html.bs-a11y-links .content a[href] {
+  background-color: #fef08a !important;
+  color: #0f172a !important;
+  outline: 2px solid #eab308 !important;
+  border-radius: 3px;
+  padding: 1px 4px;
+  text-decoration: underline !important;
+}
+
+/* Font Ramah Baca */
+html.bs-a11y-font .content,
+html.bs-a11y-font .content * {
+  font-family: Arial, Helvetica, Verdana, sans-serif !important;
+}
+
+/* Sembunyikan Gambar */
+html.bs-a11y-hide-img .content img {
+  opacity: 0.04 !important;
+  visibility: hidden !important;
+}
+
+/* Hentikan Animasi */
+html.bs-a11y-no-anim *,
+html.bs-a11y-no-anim *::before,
+html.bs-a11y-no-anim *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Kursor Besar */
+html.bs-a11y-big-cursor,
+html.bs-a11y-big-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M4 3L16 32L20 20L32 16L4 3Z' fill='%23000000' stroke='%23ffffff' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+}
+
+html.bs-a11y-big-cursor #bs-cursor-box,
+html.bs-a11y-big-cursor #bs-cursor-dot {
+  display: none !important;
+}
+
+/* Garis Bantu Baca (Reading Guide) */
+#bs-reading-guide {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: rgba(250, 204, 21, 0.42);
+  border-top: 2px solid #ca8a04;
+  border-bottom: 2px solid #ca8a04;
+  pointer-events: none;
+  z-index: 999975;
+  display: none;
+  transform: translateY(-50%);
+}
+
+html.bs-a11y-guide #bs-reading-guide {
+  display: block;
+}
+
+/* Highlight elemen saat sedang dibacakan oleh Moda Suara */
+.bs-tts-speaking {
+  outline: 2px dashed #f59e0b !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Sembunyikan kursor kustom di layar sentuh & Layout editor Blogger */
+@media (hover: none), (pointer: coarse) {
+  #bs-cursor-box,
+  #bs-cursor-dot {
+    display: none !important;
+  }
+}
+
+body#layout #bs-cursor-box,
+body#layout #bs-cursor-dot,
+body#layout #bs-header-actions,
+body#layout #bs-mobile-drawer,
+body#layout #bs-mobile-drawer-backdrop,
+body#layout #bs-a11y-panel,
+body#layout #bs-a11y-backdrop,
+body#layout #bs-reading-guide {
+  display: none !important;
+}]]></b:skin>
+
+    <b:template-skin>
+      <b:variable default='100%' name='content.width' type='string'/>
+      <b:variable default='0px' name='main.column.left.width' type='length' value='0px'/>
+      <b:variable default='0px' name='main.column.right.width' type='length' value='0px'/>
+
+      <![CDATA[
+      body {
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .content-outer, .content-fauxcolumn-outer, .region-inner {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .content-inner {
+        padding: 6px 15px;
+        box-sizing: border-box;
+      }
+
+      .main-inner .columns {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .main-inner .fauxcolumn-center-outer {
+        left: 0;
+        right: 0;
+      }
+
+      .main-inner .fauxcolumn-left-outer,
+      .main-inner .fauxcolumn-right-outer,
+      .main-inner .column-left-outer,
+      .main-inner .column-right-outer {
+        display: none;
+        width: 0;
+      }
+
+      /* Tata Letak Kolom Utama & Seluruh Kolom di Kanan */
+      .main-inner .columns-inner {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        gap: 20px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .main-inner .column-center-outer {
+        width: 80%;
+        flex: 0 0 calc(80% - 10px);
+        max-width: calc(80% - 10px);
+        box-sizing: border-box;
+        float: none;
+      }
+
+      .main-inner .column-custom-right {
+        width: 20%;
+        flex: 0 0 calc(20% - 10px);
+        max-width: calc(20% - 10px);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .main-inner .column-center-inner,
+      .main-inner .column-center-inner .section,
+      .main-inner .column-custom-right .section {
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      @media (max-width: 768px) {
+        .main-inner .columns-inner {
+          flex-direction: column;
+        }
+        .main-inner .column-center-outer,
+        .main-inner .column-custom-right {
+          width: 100%;
+          flex: 0 0 100%;
+          max-width: 100%;
+        }
+      }
+
+      /* Tampilan pada Menu Tata Letak (Layout) Blogger */
+      #layout {
+        min-width: 0;
+      }
+
+      #layout .content-outer {
+        min-width: 0;
+        width: 900px;
+      }
+
+      #layout .region-inner {
+        min-width: 0;
+        width: auto;
+      }
+
+      body#layout .main-inner .columns-inner {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        width: 100% !important;
+      }
+
+      body#layout .main-inner .column-center-outer {
+        width: 68% !important;
+        flex: 0 0 68% !important;
+        max-width: 68% !important;
+      }
+
+      body#layout .main-inner .column-custom-right {
+        width: 30% !important;
+        flex: 0 0 30% !important;
+        max-width: 30% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+      }
+
+      body#layout div.add_widget {
+        padding: 8px;
+      }
+
+      body#layout div.add_widget a {
+        margin-left: 32px;
+      }
+      ]]>
+    </b:template-skin>
+
+    <b:if cond='data:skin.vars.body_background.image.isResizable'>
+      <b:include cond='not data:view.isPreview' data='{                          image: data:skin.vars.body_background.image,                          selector: &quot;body&quot;                        }' name='responsiveImageStyle'/>
+    </b:if>
+
+    <b:include data='blog' name='google-analytics'/>
+  </head>
+
+  <body expr:class='&quot;loading&quot; + data:blog.mobileClass'>
+  <b:section class='navbar' id='navbar' maxwidgets='1' name='Navbar' showaddelement='no'>
+    <b:widget id='Navbar1' locked='true' title='Navbar' type='Navbar'>
+      <b:includable id='main'>&lt;script type=&quot;text/javascript&quot;&gt;
+    function setAttributeOnload(object, attribute, val) {
+      if(window.addEventListener) {
+        window.addEventListener(&#39;load&#39;,
+          function(){ object[attribute] = val; }, false);
+      } else {
+        window.attachEvent(&#39;onload&#39;, function(){ object[attribute] = val; });
+      }
+    }
+  &lt;/script&gt;
+&lt;div id=&quot;navbar-iframe-container&quot;&gt;&lt;/div&gt;
+&lt;script type=&quot;text/javascript&quot; src=&quot;https://apis.google.com/js/platform.js&quot;&gt;&lt;/script&gt;
+&lt;script type=&quot;text/javascript&quot;&gt;
+      gapi.load(&quot;gapi.iframes:gapi.iframes.style.bubble&quot;, function() {
+        if (gapi.iframes &amp;&amp; gapi.iframes.getContext) {
+          gapi.iframes.getContext().openChild({
+              url: &#39;https://draft.blogger.com/navbar/8018515970271223176?origin\x3dhttp://localhost:80&#39;,
+              where: document.getElementById(&quot;navbar-iframe-container&quot;),
+              id: &quot;navbar-iframe&quot;
+          });
+        }
+      });
+    &lt;/script&gt;&lt;script type=&quot;text/javascript&quot;&gt;
+(function() {
+var script = document.createElement(&#39;script&#39;);
+script.type = &#39;text/javascript&#39;;
+script.src = &#39;//pagead2.googlesyndication.com/pagead/js/google_top_exp.js&#39;;
+var head = document.getElementsByTagName(&#39;head&#39;)[0];
+if (head) {
+head.appendChild(script);
+}})();
+&lt;/script&gt;
+</b:includable>
+    </b:widget>
+  </b:section>
+
+  <b:if cond='data:blog.pageType == &quot;index&quot;'>
+    <div itemscope='itemscope' itemtype='http://schema.org/Blog' style='display: none;'>
+      <meta expr:content='data:blog.title' itemprop='name'/>
+      <b:if cond='data:blog.metaDescription'>
+        <meta expr:content='data:blog.metaDescription' itemprop='description'/>
+      </b:if>
+    </div>
+  </b:if>
+
+  <div class='body-fauxcolumns'>
+    <div class='fauxcolumn-outer body-fauxcolumn-outer'>
+    <div class='cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    <div class='fauxborder-left'>
+    <div class='fauxborder-right'/>
+    <div class='fauxcolumn-inner'>
+    </div>
+    </div>
+    <div class='cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+  </div>
+
+  <div class='content'>
+  <div class='content-fauxcolumns'>
+    <div class='fauxcolumn-outer content-fauxcolumn-outer'>
+    <div class='cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    <div class='fauxborder-left'>
+    <div class='fauxborder-right'/>
+    <div class='fauxcolumn-inner'>
+    </div>
+    </div>
+    <div class='cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+  </div>
+
+  <div class='content-outer'>
+  <div class='content-cap-top cap-top'>
+    <div class='cap-left'/>
+    <div class='cap-right'/>
+  </div>
+  <div class='fauxborder-left content-fauxborder-left'>
+  <div class='fauxborder-right content-fauxborder-right'/>
+  <div class='content-inner'>
+
+    <header>
+    <div class='header-outer'>
+    <div class='header-cap-top cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    <div class='fauxborder-left header-fauxborder-left'>
+    <div class='fauxborder-right header-fauxborder-right'/>
+    <div class='region-inner header-inner'>
+      <b:section class='header' id='header' maxwidgets='1' name='Header' showaddelement='no'>
+        <b:widget id='Header1' locked='true' mobile='yes' title='Buku Saku (Header)' type='Header' version='1'>
+          <b:widget-settings>
+            <b:widget-setting name='displayUrl'>https://buku-saku-saya.blogspot.com/favicon.ico</b:widget-setting>
+            <b:widget-setting name='displayHeight'>36</b:widget-setting>
+            <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+            <b:widget-setting name='useImage'>true</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+            <b:widget-setting name='imagePlacement'>BEFORE_DESCRIPTION</b:widget-setting>
+            <b:widget-setting name='displayWidth'>36</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+  <div id='header-inner'>
+    <b:if cond='data:useImage and data:sourceUrl != &quot;&quot;'>
+      <a class='header-icon-link' expr:href='data:blog.homepageUrl'>
+        <img class='header-icon-img' expr:alt='data:title' expr:src='data:sourceUrl'/>
+      </a>
+    </b:if>
+    <div class='header-text-group'>
+      <div class='titlewrapper'>
+        <h1 class='title'>
+          <b:include name='title'/>
+        </h1>
+      </div>
+      <b:include name='description'/>
+    </div>
+  </div>
+</b:includable>
+          <b:includable id='description'>
+  <b:if cond='data:description != &quot;&quot;'>
+    <div class='descriptionwrapper'>
+      <p class='description'><span><data:description/></span></p>
+    </div>
+  </b:if>
+</b:includable>
+          <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .header-widget-img-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+  </style>
+</b:includable>
+          <b:includable id='title'>
+  <b:tag cond='data:blog.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
+    <data:title/>
+  </b:tag>
+</b:includable>
+        </b:widget>
+      </b:section>
+      <div class='bs-header-actions' id='bs-header-actions'>
+        <!-- Desktop: Tombol Dark/Light -->
+        <button aria-label='Ganti Mode Terang atau Gelap' class='bs-hdr-btn bs-desktop-only' id='bs-theme-toggle' title='Mode Terang / Gelap' type='button'/>
+        <!-- Desktop: Tombol Menu Aksesibilitas (sebelah kanan Dark/Light) -->
+        <button aria-expanded='false' aria-label='Buka Menu Aksesibilitas' class='bs-hdr-btn bs-desktop-only' id='bs-a11y-toggle' title='Menu Aksesibilitas' type='button'/>
+        <!-- Desktop (kanan Aksesibilitas) & Mobile (sebelum Drawer): Navigasi Top & Bottom via CDN -->
+        <div aria-label='Navigasi Halaman' class='bs-scroll-nav' id='bs-scroll-nav'>
+          <button aria-label='Ke Paling Atas' class='bs-hdr-btn bs-scroll-btn is-hidden' id='bs-scroll-top' title='Ke Atas' type='button'><i aria-hidden='true' class='bi bi-arrow-up'/></button>
+          <button aria-label='Ke Paling Bawah' class='bs-hdr-btn bs-scroll-btn is-hidden' id='bs-scroll-bottom' title='Ke Bawah' type='button'><i aria-hidden='true' class='bi bi-arrow-down'/></button>
+        </div>
+        <!-- Mobile: Tombol Drawer (sebelah kanan / lawan dari header text) -->
+        <button aria-controls='bs-mobile-drawer' aria-expanded='false' aria-label='Buka Menu Drawer' class='bs-hdr-btn bs-mobile-only' id='bs-drawer-toggle' title='Menu' type='button'><i aria-hidden='true' class='bi bi-list'/></button>
+      </div>
+    </div>
+    </div>
+    <div class='header-cap-bottom cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+    </header>
+
+    <div class='main-outer'>
+    <div class='main-cap-top cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+
+    <div class='fauxborder-left main-fauxborder-left'>
+    <div class='fauxborder-right main-fauxborder-right'/>
+    <div class='region-inner main-inner'>
+
+      <div class='columns fauxcolumns'>
+
+        <div class='fauxcolumn-outer fauxcolumn-center-outer'>
+        <div class='cap-top'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        <div class='fauxborder-left'>
+        <div class='fauxborder-right'/>
+        <div class='fauxcolumn-inner'>
+        </div>
+        </div>
+        <div class='cap-bottom'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        </div>
+
+        <div class='fauxcolumn-outer fauxcolumn-left-outer'>
+        <div class='cap-top'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        <div class='fauxborder-left'>
+        <div class='fauxborder-right'/>
+        <div class='fauxcolumn-inner'>
+        </div>
+        </div>
+        <div class='cap-bottom'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        </div>
+
+        <div class='fauxcolumn-outer fauxcolumn-right-outer'>
+        <div class='cap-top'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        <div class='fauxborder-left'>
+        <div class='fauxborder-right'/>
+        <div class='fauxcolumn-inner'>
+        </div>
+        </div>
+        <div class='cap-bottom'>
+          <div class='cap-left'/>
+          <div class='cap-right'/>
+        </div>
+        </div>
+
+        <!-- corrects IE6 width calculation -->
+        <div class='columns-inner'>
+
+        <!-- Kolom Kiri/Utama -->
+        <div class='column-center-outer'>
+        <div class='column-center-inner'>
+          <b:section class='main' id='main' name='Main' showaddelement='no'>
+            <b:widget id='Blog1' locked='true' mobile='yes' title='Postingan Blog' type='Blog' version='1'>
+              <b:widget-settings>
+                <b:widget-setting name='showDateHeader'>true</b:widget-setting>
+                <b:widget-setting name='commentLabel'>comments</b:widget-setting>
+                <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+                <b:widget-setting name='authorLabel'>By</b:widget-setting>
+                <b:widget-setting name='showCommentLink'>false</b:widget-setting>
+                <b:widget-setting name='postLocationLabel'>Location:</b:widget-setting>
+                <b:widget-setting name='showAuthor'>false</b:widget-setting>
+                <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+                <b:widget-setting name='timestampLabel'>at</b:widget-setting>
+                <b:widget-setting name='reactionsLabel'/>
+                <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+                <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+                <b:widget-setting name='showLabels'>true</b:widget-setting>
+                <b:widget-setting name='showLocation'>false</b:widget-setting>
+                <b:widget-setting name='postLabelsLabel'>Labels:</b:widget-setting>
+                <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+                <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+                <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+                <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+                <b:widget-setting name='showReactions'>false</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main' var='top'>
+  <b:if cond='!data:mobile'>
+    <!-- posts -->
+    <div class='blog-posts hfeed'>
+
+      <b:include data='top' name='status-message'/>
+
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.isDateStart and not data:post.isFirstPost'>
+          &lt;/div&gt;&lt;/div&gt;
+        </b:if>
+        <b:if cond='data:post.isDateStart'>
+          &lt;div class=&quot;date-outer&quot;&gt;
+        </b:if>
+        <b:if cond='data:post.dateHeader'>
+          <h2 class='date-header'><span><data:post.dateHeader/></span></h2>
+        </b:if>
+        <b:if cond='data:post.isDateStart'>
+          &lt;div class=&quot;date-posts&quot;&gt;
+        </b:if>
+        <div class='post-outer'>
+          <b:include data='post' name='post'/>
+          <b:include cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}' data='post' name='comment_picker'/>
+        </div>
+
+        <!-- Ad -->
+        <b:if cond='data:post.includeAd'>
+          <div class='inline-ad'>
+            <data:adCode/>
+          </div>
+        </b:if>
+      </b:loop>
+      <b:if cond='data:numPosts != 0'>
+        &lt;/div&gt;&lt;/div&gt;
+      </b:if>
+    </div>
+
+    <!-- navigation -->
+    <b:include name='nextprev'/>
+
+    <!-- feed links -->
+    <b:include name='feedLinks'/>
+
+  <b:else/>
+    <b:include name='mobile-main'/>
+  </b:if>
+</b:includable>
+              <b:includable id='backlinkDeleteIcon' var='backlink'/>
+              <b:includable id='backlinks' var='post'/>
+              <b:includable id='comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <h4 id='comment-post-message'>
+        <a expr:id='data:widget.instanceId + &quot;_comment-editor-toggle-link&quot;' href='javascript:void(0)'><data:postCommentMsg/></a></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <h4 id='comment-post-message'><data:postCommentMsg/></h4>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+              <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:top.deleteCommentMsg'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+              <b:includable id='comment_count_picker' var='post'>
+  <a class='comment-link' expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'>
+    <data:post.commentLabelFull/>:
+  </a>
+</b:includable>
+              <b:includable id='comment_picker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threaded_comments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+              <b:includable id='comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+      <h4><data:post.commentLabelFull/>:</h4>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'><data:post.oldestLinkText/></a>
+              &#160;
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'><data:post.olderLinkText/></a>
+              &#160;
+          </b:if>
+
+          <data:post.commentRangeText/>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            &#160;
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'><data:post.newerLinkText/></a>
+            &#160;
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'><data:post.newestLinkText/></a>
+          </b:if>
+        </span>
+      </b:if>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <dl expr:class='data:post.avatarIndentClass' id='comments-block'>
+          <b:loop values='data:post.comments' var='comment'>
+            <dt expr:class='&quot;comment-author &quot; + data:comment.authorClass' expr:id='data:comment.anchorName'>
+              <b:if cond='data:comment.favicon'>
+                <img expr:src='data:comment.favicon' height='16px' style='margin-bottom:-2px;' width='16px'/>
+              </b:if>
+              <a expr:name='data:comment.anchorName'/>
+              <b:if cond='data:blog.enabledCommentProfileImages'>
+                <data:comment.authorAvatarImage/>
+              </b:if>
+              <b:if cond='data:comment.authorUrl'>
+                <a expr:href='data:comment.authorUrl' rel='nofollow'><data:comment.author/></a>
+              <b:else/>
+                <data:comment.author/>
+              </b:if>
+              <data:commentPostedByMsg/>
+            </dt>
+            <dd class='comment-body' expr:id='data:widget.instanceId + data:comment.cmtBodyIdPostfix'>
+              <b:if cond='data:comment.isDeleted'>
+                <span class='deleted-comment'><data:comment.body/></span>
+              <b:else/>
+                <p>
+                  <data:comment.body/>
+                </p>
+              </b:if>
+            </dd>
+            <dd class='comment-footer'>
+              <span class='comment-timestamp'>
+                <a expr:href='data:comment.url' title='comment permalink'>
+                  <data:comment.timestamp/>
+                </a>
+                <b:include data='comment' name='commentDeleteIcon'/>
+              </span>
+            </dd>
+          </b:loop>
+        </dl>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <span class='paging-control-container'>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+            <data:post.oldestLinkText/>
+          </a>
+          <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+            <data:post.olderLinkText/>
+          </a>
+          &#160;
+          <data:post.commentRangeText/>
+          &#160;
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+            <data:post.newerLinkText/>
+          </a>
+          <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+            <data:post.newestLinkText/>
+          </a>
+        </span>
+      </b:if>
+
+      <p class='comment-footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='comment-form'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:elseif cond='data:post.allowComments'/>
+          <a expr:href='data:post.addCommentUrl' expr:onclick='data:post.addCommentOnclick'><data:postCommentMsg/></a>
+        </b:if>
+      </p>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+  </div>
+</b:includable>
+              <b:includable id='feedLinks'>
+  <b:if cond='data:blog.pageType != &quot;item&quot;'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:include cond='data:post.allowComments and data:post.feedLinks' data='post.feedLinks' name='feedLinksBody'/>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+              <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:feedLinksMsg/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+              <b:includable id='iframe_comments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+              <b:includable id='mobile-index-post' var='post'>
+  <div class='mobile-date-outer date-outer'>
+    <div class='mobile-post-outer'>
+      <a expr:href='data:post.url'>
+        <div class='mobile-index-arrow'>&amp;rsaquo;</div>
+
+        <div class='mobile-index-contents'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <div class='mobile-index-thumbnail'>
+              <div class='Image'>
+                <img expr:src='data:post.thumbnailUrl'/>
+              </div>
+            </div>
+          </b:if>
+
+          <div class='post-body'>
+            <b:if cond='data:post.snippet'><data:post.snippet/></b:if>
+          </div>
+        </div>
+
+        <div style='clear: both;'/>
+      </a>
+
+      <div class='mobile-index-comment'>
+        <b:include cond='data:blog.pageType != &quot;static_page&quot;                          and data:post.allowComments                          and data:post.numComments != 0' data='post' name='comment_count_picker'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+              <b:includable id='mobile-main' var='top'>
+    <!-- posts -->
+    <div class='blog-posts hfeed'>
+
+      <b:include data='top' name='status-message'/>
+
+      <b:if cond='data:blog.pageType == &quot;index&quot;'>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-index-post'/>
+        </b:loop>
+      <b:else/>
+        <b:loop values='data:posts' var='post'>
+          <b:include data='post' name='mobile-post'/>
+        </b:loop>
+      </b:if>
+    </div>
+
+   <b:include name='mobile-nextprev'/>
+</b:includable>
+              <b:includable id='mobile-nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'>&amp;lsaquo;</a>
+      </div>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <div class='mobile-link-button' id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'>&amp;rsaquo;</a>
+      </div>
+    </b:if>
+
+    <div class='mobile-link-button' id='blog-pager-home-link'>
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+    </div>
+
+    <div class='mobile-desktop-link'>
+      <a class='home-link' expr:href='data:desktopLinkUrl'><data:desktopLinkMsg/></a>
+    </div>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+              <b:includable id='mobile-post' var='post'>
+  <div class='date-outer'>
+    <div class='date-posts'>
+      <div class='post-outer'>
+
+        <div class='post hentry uncustomized-post-template' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
+          <b:if cond='data:post.thumbnailUrl'>
+            <meta expr:content='data:post.thumbnailUrl' itemprop='image_url'/>
+          </b:if>
+          <meta expr:content='data:blog.blogId' itemprop='blogId'/>
+          <meta expr:content='data:post.id' itemprop='postId'/>
+
+          <a expr:name='data:post.id'/>
+
+          <div class='post-header'>
+            <div class='post-header-line-1'/>
+          </div>
+
+          <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id' itemprop='articleBody'>
+            <data:post.body/>
+            <div style='clear: both;'/> <!-- clear for photos floats -->
+          </div>
+
+          <div class='post-footer'>
+            <div class='post-footer-line post-footer-line-1'>
+              <span class='post-author vcard'>
+                <b:if cond='data:top.showAuthor'>
+                  <b:if cond='data:post.authorProfileUrl'>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                      <meta expr:content='data:post.authorProfileUrl' itemprop='url'/>
+                      <a expr:href='data:post.authorProfileUrl' rel='author' title='author profile'>
+                        <span itemprop='name'><data:post.author/></span>
+                      </a>
+                    </span>
+                  <b:else/>
+                    <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                      <span itemprop='name'><data:post.author/></span>
+                    </span>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-timestamp'>
+                <b:if cond='data:top.showTimestamp'>
+                  <data:top.timestampLabel/>
+                  <b:if cond='data:post.url'>
+                    <meta expr:content='data:post.url.canonical' itemprop='url'/>
+                    <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'><abbr class='published' expr:title='data:post.timestampISO8601' itemprop='datePublished'><data:post.timestamp/></abbr></a>
+                  </b:if>
+                </b:if>
+              </span>
+
+              <span class='post-comment-link'>
+                <b:include cond='data:blog.pageType not in {&quot;item&quot;,&quot;static_page&quot;}                                  and data:post.allowComments' data='post' name='comment_count_picker'/>
+              </span>
+            </div>
+
+            <div class='post-footer-line post-footer-line-2'>
+              <b:if cond='data:top.showMobileShare'>
+                <div class='mobile-link-button goog-inline-block' id='mobile-share-button'>
+                  <a href='javascript:void(0);'><data:shareMsg/></a>
+                </div>
+              </b:if>
+            </div>
+
+          </div>
+        </div>
+
+        <b:include cond='data:blog.pageType in {&quot;static_page&quot;,&quot;item&quot;}' data='post' name='comment_picker'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+              <b:includable id='nextprev'>
+  <div class='blog-pager' id='blog-pager'>
+    <b:if cond='data:newerPageUrl'>
+      <span id='blog-pager-newer-link'>
+      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:newerPageTitle'><data:newerPageTitle/></a>
+      </span>
+    </b:if>
+
+    <b:if cond='data:olderPageUrl'>
+      <span id='blog-pager-older-link'>
+      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:olderPageTitle'><data:olderPageTitle/></a>
+      </span>
+    </b:if>
+
+    <a class='home-link' expr:href='data:blog.homepageUrl'><data:homeMsg/></a>
+
+    <b:if cond='data:mobileLinkUrl'>
+      <div class='blog-mobile-link'>
+        <a expr:href='data:mobileLinkUrl'><data:mobileLinkMsg/></a>
+      </div>
+    </b:if>
+
+  </div>
+  <div class='clear'/>
+</b:includable>
+              <b:includable id='post' var='post'>
+  <div class='post hentry uncustomized-post-template' itemprop='blogPost' itemscope='itemscope' itemtype='http://schema.org/BlogPosting'>
+    <b:if cond='data:post.firstImageUrl'>
+      <meta expr:content='data:post.firstImageUrl' itemprop='image_url'/>
+    </b:if>
+    <meta expr:content='data:blog.blogId' itemprop='blogId'/>
+    <meta expr:content='data:post.id' itemprop='postId'/>
+
+    <a expr:name='data:post.id'/>
+    <b:if cond='data:post.title'>
+      <h3 class='post-title entry-title' itemprop='name'>
+      <b:if cond='data:post.link or (data:post.url and data:blog.url != data:post.url)'>
+        <a expr:href='data:post.link ? data:post.link : data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+      </h3>
+    </b:if>
+
+    <div class='post-header'>
+    <div class='post-header-line-1'/>
+    </div>
+
+    <!-- Then use the post body as the schema.org description, for good G+/FB snippeting. -->
+    <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id' expr:itemprop='(data:blog.metaDescription ? &quot;&quot; : &quot;description &quot;) + &quot;articleBody&quot;'>
+      <data:post.body/>
+      <div style='clear: both;'/> <!-- clear for photos floats -->
+    </div>
+
+    <b:if cond='data:post.hasJumpLink'>
+      <div class='jump-link'>
+        <a expr:href='data:post.url + &quot;#more&quot;' expr:title='data:post.title'><data:post.jumpText/></a>
+      </div>
+    </b:if>
+
+    <div class='post-footer'>
+    <div class='post-footer-line post-footer-line-1'>
+      <span class='post-author vcard'>
+        <b:if cond='data:top.showAuthor'>
+          <data:top.authorLabel/>
+            <b:if cond='data:post.authorProfileUrl'>
+              <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                <meta expr:content='data:post.authorProfileUrl' itemprop='url'/>
+                <a class='g-profile' expr:href='data:post.authorProfileUrl' rel='author' title='author profile'>
+                  <span itemprop='name'><data:post.author/></span>
+                </a>
+              </span>
+            <b:else/>
+              <span class='fn' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+                <span itemprop='name'><data:post.author/></span>
+              </span>
+            </b:if>
+        </b:if>
+      </span>
+
+      <span class='post-timestamp'>
+        <b:if cond='data:top.showTimestamp'>
+          <data:top.timestampLabel/>
+          <b:if cond='data:post.url'>
+            <meta expr:content='data:post.url.canonical' itemprop='url'/>
+            <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'><abbr class='published' expr:title='data:post.timestampISO8601' itemprop='datePublished'><data:post.timestamp/></abbr></a>
+          </b:if>
+        </b:if>
+      </span>
+
+      <span class='post-comment-link'>
+        <b:include cond='data:blog.pageType not in {&quot;item&quot;,&quot;static_page&quot;}                                  and data:post.allowComments' data='post' name='comment_count_picker'/>
+      </span>
+
+      <span class='post-icons'>
+        <!-- email post links -->
+        <b:if cond='data:post.emailPostUrl'>
+          <span class='item-action'>
+          <a expr:href='data:post.emailPostUrl' expr:title='data:top.emailPostMsg'>
+            <img alt='' class='icon-action' height='13' src='https://resources.blogblog.com/img/icon18_email.gif' width='18'/>
+          </a>
+          </span>
+        </b:if>
+
+        <!-- quickedit pencil -->
+        <b:include data='post' name='postQuickEdit'/>
+      </span>
+
+      <!-- share buttons -->
+      <div class='post-share-buttons goog-inline-block'>
+        <b:include cond='data:post.sharePostUrl' data='post' name='shareButtons'/>
+      </div>
+
+      </div>
+
+      <div class='post-footer-line post-footer-line-2'>
+      <span class='post-labels'>
+        <b:if cond='data:top.showPostLabels and data:post.labels'>
+          <data:postLabelsLabel/>
+          <b:loop values='data:post.labels' var='label'>
+            <a expr:href='data:label.url' rel='tag'><data:label.name/></a><b:if cond='not data:label.isLast'>,</b:if>
+          </b:loop>
+        </b:if>
+      </span>
+      </div>
+
+      <div class='post-footer-line post-footer-line-3'>
+      <span class='post-location'>
+        <b:if cond='data:top.showLocation and data:post.location'>
+          <data:postLocationLabel/>
+          <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+        </b:if>
+      </span>
+      </div>
+      <b:if cond='data:post.authorAboutMe'>
+        <div class='author-profile' itemprop='author' itemscope='itemscope' itemtype='http://schema.org/Person'>
+          <b:if cond='data:post.authorPhoto.url'>
+            <img expr:src='data:post.authorPhoto.url' itemprop='image' width='50px'/>
+          </b:if>
+          <div>
+            <a class='g-profile' expr:href='data:post.authorProfileUrl' itemprop='url' rel='author' title='author profile'>
+              <span itemprop='name'><data:post.author/></span>
+            </a>
+          </div>
+          <span itemprop='description'><data:post.authorAboutMe/></span>
+        </div>
+      </b:if>
+    </div>
+  </div>
+</b:includable>
+              <b:includable id='postQuickEdit' var='post'>
+  <b:if cond='data:post.editUrl'>
+    <span expr:class='&quot;item-control &quot; + data:post.adminClass'>
+      <a expr:href='data:post.editUrl' expr:title='data:top.editPostMsg'>
+        <img alt='' class='icon-action' height='18' src='https://resources.blogblog.com/img/icon18_edit_allbkg.gif' width='18'/>
+      </a>
+    </span>
+  </b:if>
+</b:includable>
+              <b:includable id='shareButtons' var='post'>
+  <b:if cond='data:top.showEmailButton'><a class='goog-inline-block share-button sb-email' expr:href='data:post.sharePostUrl + &quot;&amp;target=email&quot;' expr:title='data:top.emailThisMsg' target='_blank'><span class='share-button-link-text'><data:top.emailThisMsg/></span></a></b:if><b:if cond='data:top.showBlogThisButton'><a class='goog-inline-block share-button sb-blog' expr:href='data:post.sharePostUrl + &quot;&amp;target=blog&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' expr:title='data:top.blogThisMsg' target='_blank'><span class='share-button-link-text'><data:top.blogThisMsg/></span></a></b:if><b:if cond='data:top.showTwitterButton'><a class='goog-inline-block share-button sb-twitter' expr:href='data:post.sharePostUrl + &quot;&amp;target=twitter&quot;' expr:title='data:top.shareToTwitterMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToTwitterMsg/></span></a></b:if><b:if cond='data:top.showFacebookButton'><a class='goog-inline-block share-button sb-facebook' expr:href='data:post.sharePostUrl + &quot;&amp;target=facebook&quot;' expr:onclick='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' expr:title='data:top.shareToFacebookMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToFacebookMsg/></span></a></b:if><b:if cond='data:top.showPinterestButton'><a class='goog-inline-block share-button sb-pinterest' expr:href='data:post.sharePostUrl + &quot;&amp;target=pinterest&quot;' expr:title='data:top.shareToPinterestMsg' target='_blank'><span class='share-button-link-text'><data:top.shareToPinterestMsg/></span></a></b:if>
+</b:includable>
+              <b:includable id='status-message'>
+  <b:if cond='data:navMessage and data:numPosts != 0'>
+  <div class='status-msg-wrap'>
+    <div class='status-msg-body'>
+      <data:navMessage/>
+    </div>
+    <div class='status-msg-border'>
+      <div class='status-msg-bg'>
+        <div class='status-msg-hidden'><data:navMessage/></div>
+      </div>
+    </div>
+  </div>
+  <div style='clear: both;'/>
+  </b:if>
+</b:includable>
+              <b:includable id='threaded-comment-form' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <b:if cond='data:mobile'>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    <b:else/>
+      <p><data:blogCommentMessage/></p>
+      <data:blogTeamBlogMessage/>
+      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+      <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor' name='comment-editor' src='' style='display: none' width='100%'/>
+    </b:if>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+              <b:includable id='threaded_comment_js' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+
+  <script type='text/javascript'>
+    (function() {
+      var items = <data:post.commentJso/>;
+      var msgs = <data:post.commentMsgs/>;
+      var config = <data:post.commentConfig/>;
+
+// <![CDATA[
+      var cursor = null;
+      if (items && items.length > 0) {
+        cursor = parseInt(items[items.length - 1].timestamp) + 1;
+      }
+
+      var bodyFromEntry = function(entry) {
+        var text = (entry &&
+                    ((entry.content && entry.content.$t) ||
+                     (entry.summary && entry.summary.$t))) ||
+            '';
+        if (entry && entry.gd$extendedProperty) {
+          for (var k in entry.gd$extendedProperty) {
+            if (entry.gd$extendedProperty[k].name == 'blogger.contentRemoved') {
+              return '<span class="deleted-comment">' + text + '</span>';
+            }
+          }
+        }
+        return text;
+      }
+
+      var parse = function(data) {
+        cursor = null;
+        var comments = [];
+        if (data && data.feed && data.feed.entry) {
+          for (var i = 0, entry; entry = data.feed.entry[i]; i++) {
+            var comment = {};
+            // comment ID, parsed out of the original id format
+            var id = /blog-(\d+).post-(\d+)/.exec(entry.id.$t);
+            comment.id = id ? id[2] : null;
+            comment.body = bodyFromEntry(entry);
+            comment.timestamp = Date.parse(entry.published.$t) + '';
+            if (entry.author && entry.author.constructor === Array) {
+              var auth = entry.author[0];
+              if (auth) {
+                comment.author = {
+                  name: (auth.name ? auth.name.$t : undefined),
+                  profileUrl: (auth.uri ? auth.uri.$t : undefined),
+                  avatarUrl: (auth.gd$image ? auth.gd$image.src : undefined)
+                };
+              }
+            }
+            if (entry.link) {
+              if (entry.link[2]) {
+                comment.link = comment.permalink = entry.link[2].href;
+              }
+              if (entry.link[3]) {
+                var pid = /.*comments\/default\/(\d+)\?.*/.exec(entry.link[3].href);
+                if (pid && pid[1]) {
+                  comment.parentId = pid[1];
+                }
+              }
+            }
+            comment.deleteclass = 'item-control blog-admin';
+            if (entry.gd$extendedProperty) {
+              for (var k in entry.gd$extendedProperty) {
+                if (entry.gd$extendedProperty[k].name == 'blogger.itemClass') {
+                  comment.deleteclass += ' ' + entry.gd$extendedProperty[k].value;
+                } else if (entry.gd$extendedProperty[k].name == 'blogger.displayTime') {
+                  comment.displayTime = entry.gd$extendedProperty[k].value;
+                }
+              }
+            }
+            comments.push(comment);
+          }
+        }
+        return comments;
+      };
+
+      var paginator = function(callback) {
+        if (hasMore()) {
+          var url = config.feed + '?alt=json&v=2&orderby=published&reverse=false&max-results=50';
+          if (cursor) {
+            url += '&published-min=' + new Date(cursor).toISOString();
+          }
+          window.bloggercomments = function(data) {
+            var parsed = parse(data);
+            cursor = parsed.length < 50 ? null
+                : parseInt(parsed[parsed.length - 1].timestamp) + 1
+            callback(parsed);
+            window.bloggercomments = null;
+          }
+          url += '&callback=bloggercomments';
+          var script = document.createElement('script');
+          script.type = 'text/javascript';
+          script.src = url;
+          document.getElementsByTagName('head')[0].appendChild(script);
+        }
+      };
+      var hasMore = function() {
+        return !!cursor;
+      };
+      var getMeta = function(key, comment) {
+        if ('iswriter' == key) {
+          var matches = !!comment.author
+              && comment.author.name == config.authorName
+              && comment.author.profileUrl == config.authorUrl;
+          return matches ? 'true' : '';
+        } else if ('deletelink' == key) {
+          return config.baseUri + '/comment/delete/'
+               + config.blogId + '/' + comment.id;
+        } else if ('deleteclass' == key) {
+          return comment.deleteclass;
+        }
+        return '';
+      };
+
+      var replybox = null;
+      var replyUrlParts = null;
+      var replyParent = undefined;
+
+      var onReply = function(commentId, domId) {
+        if (replybox == null) {
+          // lazily cache replybox, and adjust to suit this style:
+          replybox = document.getElementById('comment-editor');
+          if (replybox != null) {
+            replybox.height = '250px';
+            replybox.style.display = 'block';
+            replyUrlParts = replybox.src.split('#');
+          }
+        }
+        if (replybox && (commentId !== replyParent)) {
+          replybox.src = '';
+          document.getElementById(domId).insertBefore(replybox, null);
+          replybox.src = replyUrlParts[0]
+              + (commentId ? '&parentID=' + commentId : '')
+              + '#' + replyUrlParts[1];
+          replyParent = commentId;
+        }
+      };
+
+      var hash = (window.location.hash || '#').substring(1);
+      var startThread, targetComment;
+      if (/^comment-form_/.test(hash)) {
+        startThread = hash.substring('comment-form_'.length);
+      } else if (/^c[0-9]+$/.test(hash)) {
+        targetComment = hash.substring(1);
+      }
+
+      // Configure commenting API:
+      var configJso = {
+        'maxDepth': config.maxThreadDepth
+      };
+      var provider = {
+        'id': config.postId,
+        'data': items,
+        'loadNext': paginator,
+        'hasMore': hasMore,
+        'getMeta': getMeta,
+        'onReply': onReply,
+        'rendered': true,
+        'initComment': targetComment,
+        'initReplyThread': startThread,
+        'config': configJso,
+        'messages': msgs
+      };
+
+      var render = function() {
+        if (window.goog && window.goog.comments) {
+          var holder = document.getElementById('comment-holder');
+          window.goog.comments.render(holder, provider);
+        }
+      };
+
+      // render now, or queue to render when library loads:
+      if (window.goog && window.goog.comments) {
+        render();
+      } else {
+        window.goog = window.goog || {};
+        window.goog.comments = window.goog.comments || {};
+        window.goog.comments.loadQueue = window.goog.comments.loadQueue || [];
+        window.goog.comments.loadQueue.push(render);
+      }
+    })();
+// ]]>
+  </script>
+</b:includable>
+              <b:includable id='threaded_comments' var='post'>
+  <div class='comments' id='comments'>
+    <a name='comments'/>
+    <h4><data:post.commentLabelFull/>:</h4>
+
+    <div class='comments-content'>
+      <b:include cond='data:post.embedCommentForm' data='post' name='threaded_comment_js'/>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threaded-comment-form'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='true' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+
+    <div id='backlinks-container'>
+    <div expr:id='data:widget.instanceId + &quot;_backlinks-container&quot;'>
+    </div>
+    </div>
+  </div>
+</b:includable>
+            </b:widget>
+          </b:section>
+        </div>
+        </div>
+
+        <!-- Kolom Kanan (1 Kolom Saja) -->
+        <div class='column-custom-right'>
+          <b:section class='tabs' id='crosscol' name='Cross-Column' showaddelement='yes'>
+            <b:widget id='BlogSearch1' locked='false' title='Pencarian' type='BlogSearch'>
+              <b:includable id='main'>
+    <!-- only display title if it's non-empty -->
+    <b:if cond='data:title != &quot;&quot;'>
+      <h2 class='title'><data:title/></h2>
+    </b:if>
+
+    <div class='widget-content'>
+      <div expr:id='data:widget.instanceId + &quot;_form&quot;'>
+        <form class='gsc-search-box' expr:action='data:blog.searchUrl'>
+          <b:attr cond='not data:view.isPreview' name='target' value='_top'/>
+          <table cellpadding='0' cellspacing='0' class='gsc-search-box'>
+            <tbody>
+              <tr>
+                <td class='gsc-input'>
+                  <input autocomplete='off' class='gsc-input' expr:value='data:view.isSearch ? data:view.search.query.escaped : &quot;&quot;' name='q' size='10' title='search' type='text'/>
+                </td>
+                <td class='gsc-search-button'>
+                  <input class='gsc-search-button' expr:value='data:messages.search' title='search' type='submit'/>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </form>
+      </div>
+    </div>
+
+    <b:include name='quickedit'/>
+  </b:includable>
+            </b:widget>
+            <b:widget id='Stats1' locked='false' title='Anda Pengunjung ke :' type='Stats' version='1'>
+              <b:widget-settings>
+                <b:widget-setting name='showGraphicalCounter'>false</b:widget-setting>
+                <b:widget-setting name='showAnimatedCounter'>false</b:widget-setting>
+                <b:widget-setting name='showSparkline'>false</b:widget-setting>
+                <b:widget-setting name='sparklineStyle'>BLACK_TRANSPARENT</b:widget-setting>
+                <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+  <b:if cond='data:title != &quot;&quot;'><h2><data:title/></h2></b:if>
+  <div class='widget-content'>
+    <!-- Content is going to be visible when data will be fetched from server. -->
+    <div expr:id='data:widget.instanceId + &quot;_content&quot;' style='display: none;'>
+      <!-- Counter and image will be injected later via AJAX call. -->
+      <b:if cond='data:showSparkline'>
+        <script src='https://www.gstatic.com/charts/loader.js' type='text/javascript'/>
+        <span expr:id='data:widget.instanceId + &quot;_sparklinespan&quot;' style='display:inline-block; width:75px; height:30px'/>
+      </b:if>
+      <div style='display: flex; align-items: baseline; gap: 1px; font-family: &quot;Trebuchet MS&quot;, Trebuchet, Verdana, sans-serif; font-size: 17px; font-weight: bold; color: #666666;'>
+        <span expr:class='&quot;counter-wrapper &quot; + (data:showGraphicalCounter ? &quot;graph-counter-wrapper&quot; : &quot;text-counter-wrapper&quot;)' expr:id='data:widget.instanceId + &quot;_totalCount&quot;'>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+            </b:widget>
+            <b:widget id='BlogArchive1' locked='false' title='Bulan' type='BlogArchive' version='1'>
+              <b:widget-settings>
+                <b:widget-setting name='showStyle'>FLAT</b:widget-setting>
+                <b:widget-setting name='yearPattern'>yyyy</b:widget-setting>
+                <b:widget-setting name='showWeekEnd'>true</b:widget-setting>
+                <b:widget-setting name='monthPattern'>MMMM</b:widget-setting>
+                <b:widget-setting name='dayPattern'>MMM dd</b:widget-setting>
+                <b:widget-setting name='weekPattern'>MM/dd</b:widget-setting>
+                <b:widget-setting name='chronological'>false</b:widget-setting>
+                <b:widget-setting name='showPosts'>false</b:widget-setting>
+                <b:widget-setting name='frequency'>MONTHLY</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+  <h2><data:title/></h2>
+  <div class='widget-content'>
+  <div id='ArchiveList'>
+  <div expr:id='data:widget.instanceId + &quot;_ArchiveList&quot;'>
+    <b:include cond='data:style == &quot;HIERARCHY&quot;' data='data' name='interval'/>
+    <b:include cond='data:style == &quot;FLAT&quot;' data='data' name='flat'/>
+    <b:include cond='data:style == &quot;MENU&quot;' data='data' name='menu'/>
+  </div>
+  </div>
+  <b:include name='quickedit'/>
+  </div>
+</b:includable>
+              <b:includable id='flat' var='data'>
+  <ul class='flat'>
+    <b:loop values='data:data' var='i'>
+      <li class='archivedate'>
+        <a expr:href='data:i.url'><data:i.name/></a> (<data:i.post-count/>)
+      </li>
+    </b:loop>
+  </ul>
+</b:includable>
+              <b:includable id='interval' var='intervalData'>
+  <b:loop values='data:intervalData' var='interval'>
+    <ul class='hierarchy'>
+      <li expr:class='&quot;archivedate &quot; + data:interval.expclass'>
+        <b:include cond='data:interval.toggleId' data='interval' name='toggle'/>
+        <a class='post-count-link' expr:href='data:interval.url'>
+          <data:interval.name/>
+        </a>
+        <span class='post-count' dir='ltr'>(<data:interval.post-count/>)</span>
+        <b:include cond='data:interval.data' data='interval.data' name='interval'/>
+        <b:include cond='data:interval.posts' data='interval.posts' name='posts'/>
+      </li>
+    </ul>
+  </b:loop>
+</b:includable>
+              <b:includable id='menu' var='data'>
+  <select expr:id='data:widget.instanceId + &quot;_ArchiveMenu&quot;'>
+    <option value=''><data:title/></option>
+    <b:loop values='data:data' var='i'>
+      <option expr:value='data:i.url'><data:i.name/> (<data:i.post-count/>)</option>
+    </b:loop>
+  </select>
+</b:includable>
+              <b:includable id='posts' var='posts'>
+  <ul class='posts'>
+    <b:loop values='data:posts' var='post'>
+      <li><a expr:href='data:post.url'><data:post.title/></a></li>
+    </b:loop>
+  </ul>
+</b:includable>
+              <b:includable id='toggle' var='interval'>
+  <a class='toggle' href='javascript:void(0)'>
+    <span expr:class='&quot;zippy&quot; + (data:interval.expclass == &quot;expanded&quot; ? &quot; toggle-open&quot; : &quot;&quot;)'>
+      <b:if cond='data:interval.expclass == &quot;expanded&quot;'>
+        &#9660;&#160;
+      <b:elseif cond='data:blog.languageDirection == &quot;rtl&quot;'/>
+        &#9668;&#160;
+      <b:else/>
+        &#9658;&#160;
+      </b:if>
+    </span>
+  </a>
+</b:includable>
+            </b:widget>
+            <b:widget id='Label1' locked='false' title='Kategori' type='Label' version='1'>
+              <b:widget-settings>
+                <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+                <b:widget-setting name='display'>LIST</b:widget-setting>
+                <b:widget-setting name='selectedLabelsList'/>
+                <b:widget-setting name='showType'>ALL</b:widget-setting>
+                <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+  <h2><data:title/></h2>
+  <div expr:class='&quot;widget-content &quot; + data:display + &quot;-label-widget-content&quot;'>
+    <b:if cond='data:display == &quot;list&quot;'>
+      <ul>
+        <b:loop values='data:labels' var='label'>
+          <li>
+            <b:if cond='data:blog.url == data:label.url'>
+              <span expr:dir='data:blog.languageDirection'><data:label.name/></span>
+            <b:else/>
+              <a expr:dir='data:blog.languageDirection' expr:href='data:label.url'><data:label.name/></a>
+            </b:if>
+            <b:if cond='data:showFreqNumbers'>
+              <span dir='ltr'>(<data:label.count/>)</span>
+            </b:if>
+          </li>
+        </b:loop>
+      </ul>
+    <b:else/>
+      <b:loop values='data:labels' var='label'>
+        <span expr:class='&quot;label-size label-size-&quot; + data:label.cssSize'>
+          <b:if cond='data:blog.url == data:label.url'>
+            <span expr:dir='data:blog.languageDirection'><data:label.name/></span>
+          <b:else/>
+            <a expr:dir='data:blog.languageDirection' expr:href='data:label.url'><data:label.name/></a>
+          </b:if>
+          <b:if cond='data:showFreqNumbers'>
+            <span class='label-count' dir='ltr'>(<data:label.count/>)</span>
+          </b:if>
+        </span>
+      </b:loop>
+    </b:if>
+    <b:include name='quickedit'/>
+  </div>
+</b:includable>
+            </b:widget>
+          </b:section>
+        </div>
+
+        <div class='column-left-outer'>
+        <div class='column-left-inner'>
+          <aside>
+          <macro:include id='main-column-left-sections' name='sections'>
+            <macro:param default='0' name='num'/>
+            <macro:param default='sidebar-left' name='idPrefix'/>
+            <macro:param default='sidebar' name='class'/>
+            <macro:param default='true' name='includeBottom'/>
+          </macro:include>
+          </aside>
+        </div>
+        </div>
+
+        <div class='column-right-outer'>
+        <div class='column-right-inner'>
+          <aside>
+          <macro:include id='main-column-right-sections' name='sections'>
+            <macro:param default='2' name='num'/>
+            <macro:param default='sidebar-right' name='idPrefix'/>
+            <macro:param default='sidebar' name='class'/>
+            <macro:param default='true' name='includeBottom'/>
+          </macro:include>
+          </aside>
+        </div>
+        </div>
+
+        </div>
+
+        <div style='clear: both'/>
+      <!-- columns -->
+      </div>
+
+    <!-- main -->
+    </div>
+    </div>
+    <div class='main-cap-bottom cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+
+    <footer>
+    <div class='footer-outer'>
+    <div class='footer-cap-top cap-top'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    <div class='fauxborder-left footer-fauxborder-left'>
+    <div class='fauxborder-right footer-fauxborder-right'/>
+    <div class='region-inner footer-inner'>
+      <macro:include id='footer-sections' name='sections'>
+        <macro:param default='2' name='num'/>
+        <macro:param default='footer' name='idPrefix'/>
+        <macro:param default='foot' name='class'/>
+        <macro:param default='false' name='includeBottom'/>
+      </macro:include>
+      <!-- outside of the include in order to lock Attribution widget -->
+      <b:section class='foot' id='footer-3' name='Footer' showaddelement='yes'>
+        <b:widget id='HTML1' locked='false' title='' type='HTML'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<center>&copy; <span>2026</span> Yohanes Budi Satrio</center>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+  <!-- only display title if it's non-empty -->
+  <b:if cond='data:title != &quot;&quot;'>
+    <h2 class='title'><data:title/></h2>
+  </b:if>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+
+  <b:include name='quickedit'/>
+</b:includable>
+        </b:widget>
+      </b:section>
+    </div>
+    </div>
+    <div class='footer-cap-bottom cap-bottom'>
+      <div class='cap-left'/>
+      <div class='cap-right'/>
+    </div>
+    </div>
+    </footer>
+
+  <!-- content -->
+  </div>
+  </div>
+  <div class='content-cap-bottom cap-bottom'>
+    <div class='cap-left'/>
+    <div class='cap-right'/>
+  </div>
+  </div>
+  </div>
+
+  <script type='text/javascript'>
+    window.setTimeout(function() {
+        document.body.className = document.body.className.replace(&#39;loading&#39;, &#39;&#39;);
+      }, 10);
+  </script>
+    
+  <script type='text/javascript'>
+  //<![CDATA[
+  document.addEventListener("DOMContentLoaded", function() {
+      // Mencari semua elemen timestamp di dalam template
+      var timeElements = document.querySelectorAll("abbr.published");
+
+      // Array Bahasa Indonesia
+      var namaHari = ["Mgg", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      var namaBulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"]; 
+
+      timeElements.forEach(function(el) {
+          var isoString = el.getAttribute("title"); // Mengambil waktu murni (ISO8601) dari Blogger
+          if(isoString) {
+              var d = new Date(isoString);
+
+              // Format Hari & Tanggal (ddd, dd mmm yyyy)
+              var hari = namaHari[d.getDay()];
+              var tanggal = ("0" + d.getDate()).slice(-2);
+              var bulan = namaBulan[d.getMonth()];
+              var tahun = d.getFullYear();
+
+              // Format Waktu 24 Jam (hh:mm:ss)
+              var jam = ("0" + d.getHours()).slice(-2);
+              var menit = ("0" + d.getMinutes()).slice(-2);
+              var detik = ("0" + d.getSeconds()).slice(-2);
+
+              // Menggabungkan format kustom
+              var formatBaru = hari + ", " + tanggal + " " + bulan + " " + tahun + " - " + jam + ":" + menit + ":" + detik;
+
+              // Menampilkan ke halaman web
+              el.innerText = formatBaru;
+          }
+      });
+
+      // Pemetaan nama bulan ke nomor urut (1-12; 0 dicadangkan jika nilai tidak dikenal)
+      var urutanBulan = {
+          "januari": 1, "jan": 1, "january": 1,
+          "februari": 2, "feb": 2, "february": 2,
+          "maret": 3, "mar": 3, "march": 3,
+          "april": 4, "apr": 4,
+          "mei": 5, "may": 5,
+          "juni": 6, "jun": 6, "june": 6,
+          "juli": 7, "jul": 7, "july": 7,
+          "agustus": 8, "agu": 8, "agt": 8, "august": 8, "aug": 8,
+          "september": 9, "sep": 9, "sept": 9,
+          "oktober": 10, "okt": 10, "october": 10, "oct": 10,
+          "november": 11, "nov": 11,
+          "desember": 12, "des": 12, "december": 12, "dec": 12
+      };
+
+      function ambilNomorBulan(teks) {
+          var bersih = teks.toLowerCase().trim();
+          if (urutanBulan[bersih] !== undefined) {
+              return urutanBulan[bersih];
+          }
+          for (var nama in urutanBulan) {
+              var regex = new RegExp("\\b" + nama + "\\b", "i");
+              if (regex.test(bersih)) {
+                  return urutanBulan[nama];
+              }
+          }
+          return 0;
+      }
+
+      // Mengurutkan daftar bulan pada Arsip Blog berdasarkan angka bulan (1-12)
+      var archiveList = document.querySelector("#BlogArchive1 ul.flat");
+      if (archiveList) {
+          var items = Array.from(archiveList.querySelectorAll("li.archivedate"));
+          items.sort(function(a, b) {
+              var linkA = a.querySelector("a");
+              var linkB = b.querySelector("a");
+              var teksA = linkA ? linkA.textContent : a.textContent;
+              var teksB = linkB ? linkB.textContent : b.textContent;
+
+              var numA = ambilNomorBulan(teksA);
+              var numB = ambilNomorBulan(teksB);
+
+              if (numA !== numB) {
+                  return numA - numB;
+              }
+              return teksA.localeCompare(teksB, "id");
+          });
+
+          items.forEach(function(item) {
+              archiveList.appendChild(item);
+          });
+      }
+
+      // Membuat dropdown list khusus mobile untuk widget Bulan (#BlogArchive1)
+      var archiveWidgetContent = document.querySelector("#BlogArchive1 .widget-content");
+      if (archiveWidgetContent && !archiveWidgetContent.querySelector(".mobile-select-bulan")) {
+          var selectBulan = document.createElement("select");
+          selectBulan.className = "mobile-dropdown-nav mobile-select-bulan";
+          selectBulan.setAttribute("aria-label", "Pilih Bulan");
+
+          var optDefaultBulan = document.createElement("option");
+          optDefaultBulan.value = "";
+          optDefaultBulan.textContent = "-- Pilih Bulan --";
+          selectBulan.appendChild(optDefaultBulan);
+
+          var archiveLinks = Array.from(archiveWidgetContent.querySelectorAll("li.archivedate"));
+          archiveLinks.forEach(function(li) {
+              var anchor = li.querySelector("a");
+              if (anchor && anchor.href) {
+                  var opt = document.createElement("option");
+                  opt.value = anchor.href;
+                  opt.textContent = li.textContent.replace(/\s+/g, " ").trim();
+                  selectBulan.appendChild(opt);
+              }
+          });
+
+          selectBulan.addEventListener("change", function() {
+              if (this.value) {
+                  window.location.href = this.value;
+              }
+          });
+
+          archiveWidgetContent.appendChild(selectBulan);
+      }
+
+      // Membuat dropdown list khusus mobile untuk widget Kategori (#Label1)
+      var labelWidgetContent = document.querySelector("#Label1 .widget-content");
+      if (labelWidgetContent && !labelWidgetContent.querySelector(".mobile-select-kategori")) {
+          var selectKategori = document.createElement("select");
+          selectKategori.className = "mobile-dropdown-nav mobile-select-kategori";
+          selectKategori.setAttribute("aria-label", "Pilih Kategori");
+
+          var optDefaultKategori = document.createElement("option");
+          optDefaultKategori.value = "";
+          optDefaultKategori.textContent = "-- Pilih Kategori --";
+          selectKategori.appendChild(optDefaultKategori);
+
+          var labelEntries = Array.from(labelWidgetContent.querySelectorAll("ul li, span.label-size"));
+          if (labelEntries.length > 0) {
+              labelEntries.forEach(function(entry) {
+                  var anchor = entry.querySelector("a");
+                  if (anchor && anchor.href) {
+                      var opt = document.createElement("option");
+                      opt.value = anchor.href;
+                      opt.textContent = entry.textContent.replace(/\s+/g, " ").trim();
+                      selectKategori.appendChild(opt);
+                  }
+              });
+          } else {
+              labelWidgetContent.querySelectorAll("a").forEach(function(anchor) {
+                  if (anchor.href) {
+                      var opt = document.createElement("option");
+                      opt.value = anchor.href;
+                      opt.textContent = anchor.textContent.replace(/\s+/g, " ").trim();
+                      selectKategori.appendChild(opt);
+                  }
+              });
+          }
+
+          selectKategori.addEventListener("change", function() {
+              if (this.value) {
+                  window.location.href = this.value;
+              }
+          });
+
+          labelWidgetContent.appendChild(selectKategori);
+      }
+  });
+  //]]>
+  </script>
+
+  <!-- Lenis Smooth Scroll CDN -->
+  <script defer='defer' src='https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js' type='text/javascript'/>
+
+  <!-- Inisialisasi Lenis + Adaptive Magnetic Box Cursor + Dark Mode + Menu Aksesibilitas -->
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    function initEnhancements() {
+      // Jangan aktifkan di editor Layout Blogger
+      if (document.body && document.body.id === "layout") return;
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var lenisInstance = null;
+      var animationsPaused = false;
+
+      /* =============================================
+         1. INISIALISASI LENIS SMOOTH SCROLL
+         ============================================= */
+      function initLenis() {
+        if (prefersReducedMotion || animationsPaused || typeof window.Lenis !== "function") return;
+        if (lenisInstance) return;
+
+        lenisInstance = new window.Lenis({
+          duration: 1.15,
+          easing: function(t) {
+            return Math.min(1, 1.001 - Math.pow(2, -10 * t));
+          },
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          touchMultiplier: 1.5
+        });
+
+        document.addEventListener("click", function(e) {
+          if (!lenisInstance || animationsPaused) return;
+          var anchor = e.target.closest('a[href^="#"]');
+          if (!anchor) return;
+          var href = anchor.getAttribute("href");
+          if (href && href.length > 1) {
+            var targetEl = document.querySelector(href);
+            if (targetEl) {
+              e.preventDefault();
+              lenisInstance.scrollTo(targetEl, { offset: -16 });
+            }
+          }
+        });
+      }
+
+      function syncLenisState(isPaused) {
+        animationsPaused = !!isPaused;
+        if (animationsPaused) {
+          if (lenisInstance && typeof lenisInstance.stop === "function") {
+            lenisInstance.stop();
+          }
+        } else {
+          if (!lenisInstance) {
+            initLenis();
+          } else if (typeof lenisInstance.start === "function") {
+            lenisInstance.start();
+          }
+        }
+      }
+
+      initLenis();
+
+      /* =============================================
+         2. ADAPTIVE MAGNETIC BOX CURSOR
+         ============================================= */
+      var isFinePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      var isMobileBody = document.body.classList.contains("mobile");
+      var cursorEnabled = isFinePointer && !isMobileBody;
+
+      var cursorBox = null;
+      var cursorDot = null;
+      var activeTarget = null;
+      var activeMode = "idle";
+      var isPressed = false;
+      var hasMoved = false;
+
+      var mouseX = -100;
+      var mouseY = -100;
+
+      var curr = { x: -100, y: -100, w: 22, h: 22, r: 6 };
+      var target = { x: -100, y: -100, w: 22, h: 22, r: 6 };
+
+      var IDLE_SIZE = 22;
+      var IDLE_RADIUS = 6;
+
+      var INTERACTIVE_SELECTOR = [
+        "a[href]",
+        "button",
+        'input[type="submit"]',
+        'input[type="button"]',
+        ".gsc-search-button",
+        ".btn",
+        '[role="button"]',
+        '[data-cursor="snap"]'
+      ].join(",");
+
+      var INPUT_SELECTOR = [
+        'input[type="text"]',
+        'input[type="search"]',
+        'input[type="email"]',
+        "textarea",
+        "select"
+      ].join(",");
+
+      var CARD_SELECTOR = [
+        ".card",
+        '[class*="card"]',
+        ".post-card",
+        ".post-footer",
+        ".post-body img",
+        '[data-cursor="card"]'
+      ].join(",");
+
+      function isReasonableCardSize(el) {
+        var rect = el.getBoundingClientRect();
+        return (
+          rect.width > 28 &&
+          rect.height > 28 &&
+          rect.width < window.innerWidth * 0.92 &&
+          rect.height < window.innerHeight * 0.85
+        );
+      }
+
+      function resolveTarget(el) {
+        if (!el || el.nodeType !== 1) return { node: null, mode: "idle" };
+        if (el.tagName === "IFRAME") return { node: null, mode: "iframe" };
+
+        var inputEl = el.closest(INPUT_SELECTOR);
+        if (inputEl) return { node: inputEl, mode: "input" };
+
+        var interactiveEl = el.closest(INTERACTIVE_SELECTOR);
+        if (interactiveEl) return { node: interactiveEl, mode: "snap" };
+
+        var cardEl = el.closest(CARD_SELECTOR);
+        if (cardEl && isReasonableCardSize(cardEl)) return { node: cardEl, mode: "card" };
+
+        return { node: null, mode: "idle" };
+      }
+
+      function updateHoverFromPoint() {
+        if (!hasMoved || !cursorBox) return;
+        var elUnderPointer = document.elementFromPoint(mouseX, mouseY);
+        var res = resolveTarget(elUnderPointer);
+
+        if (res.mode === "iframe") {
+          activeTarget = null;
+          activeMode = "idle";
+          cursorBox.classList.add("is-hidden");
+          cursorDot.classList.add("is-hidden");
+          return;
+        }
+
+        cursorBox.classList.remove("is-hidden");
+        activeTarget = res.node;
+        activeMode = res.mode;
+
+        cursorBox.classList.toggle("is-snap", activeMode === "snap");
+        cursorBox.classList.toggle("is-card", activeMode === "card");
+        cursorBox.classList.toggle("is-input", activeMode === "input");
+
+        if (activeMode === "snap" || activeMode === "input") {
+          cursorDot.classList.add("is-hidden");
+        } else {
+          cursorDot.classList.remove("is-hidden");
+        }
+      }
+
+      if (cursorEnabled) {
+        cursorBox = document.createElement("div");
+        cursorBox.id = "bs-cursor-box";
+        cursorBox.setAttribute("aria-hidden", "true");
+
+        cursorDot = document.createElement("div");
+        cursorDot.id = "bs-cursor-dot";
+        cursorDot.setAttribute("aria-hidden", "true");
+
+        document.body.appendChild(cursorBox);
+        document.body.appendChild(cursorDot);
+
+        document.addEventListener("mousemove", function(e) {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+
+          if (!hasMoved) {
+            hasMoved = true;
+            curr.x = mouseX - IDLE_SIZE / 2;
+            curr.y = mouseY - IDLE_SIZE / 2;
+            document.documentElement.classList.add("custom-cursor-active");
+            cursorBox.classList.add("is-visible");
+            cursorDot.classList.add("is-visible");
+          }
+
+          cursorDot.style.transform = "translate3d(" + mouseX + "px," + mouseY + "px,0)";
+          updateHoverFromPoint();
+        }, { passive: true });
+
+        document.addEventListener("mousedown", function() {
+          isPressed = true;
+          cursorBox.classList.add("is-pressed");
+        });
+
+        document.addEventListener("mouseup", function() {
+          isPressed = false;
+          cursorBox.classList.remove("is-pressed");
+        });
+
+        document.addEventListener("mouseleave", function() {
+          cursorBox.classList.remove("is-visible");
+          cursorDot.classList.remove("is-visible");
+        });
+
+        document.addEventListener("mouseenter", function() {
+          if (hasMoved) {
+            cursorBox.classList.add("is-visible");
+            cursorDot.classList.add("is-visible");
+          }
+        });
+
+        window.addEventListener("scroll", function() {
+          if (hasMoved) updateHoverFromPoint();
+        }, { passive: true });
+      }
+
+      /* =============================================
+         3. HEADER CONTROLS (DARK/LIGHT, AKSESIBILITAS, TOP/BOTTOM)
+            & MOBILE DRAWER (URUTAN: DARK/LIGHT, AKSESIBILITAS, WIDGET)
+         ============================================= */
+      var STORAGE_THEME = "bs_theme_mode";
+      var STORAGE_A11Y = "bs_a11y_settings_v1";
+
+      var defaultA11y = {
+        voice: false,
+        textSize: 0,      // 0..3
+        lineHeight: 0,    // 0..2
+        letterSpacing: 0, // 0..2
+        contrast: false,
+        grayscale: false,
+        links: false,
+        readableFont: false,
+        readingGuide: false,
+        bigCursor: false,
+        hideImages: false,
+        noAnim: false
+      };
+
+      var a11yState = Object.assign({}, defaultA11y);
+      try {
+        var savedA11y = localStorage.getItem(STORAGE_A11Y);
+        if (savedA11y) {
+          a11yState = Object.assign({}, defaultA11y, JSON.parse(savedA11y));
+        }
+      } catch (e) {}
+
+      // Garis Bantu Baca
+      var readingGuideEl = document.createElement("div");
+      readingGuideEl.id = "bs-reading-guide";
+      readingGuideEl.setAttribute("aria-hidden", "true");
+      document.body.appendChild(readingGuideEl);
+
+      document.addEventListener("mousemove", function(e) {
+        if (a11yState.readingGuide) {
+          readingGuideEl.style.top = e.clientY + "px";
+        }
+      }, { passive: true });
+
+      // Ikon SVG untuk Tema & Aksesibilitas
+      var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      var ICON_A11Y = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M4.5 8.5h15"/><path d="M12 8.5v5.5"/><path d="M9 21l3-7 3 7"/></svg>';
+
+      // Elemen Header Controls
+      var headerEl = document.querySelector("header");
+      var themeBtn = document.getElementById("bs-theme-toggle");
+      var a11yToggleBtn = document.getElementById("bs-a11y-toggle");
+      var scrollTopBtn = document.getElementById("bs-scroll-top");
+      var scrollBottomBtn = document.getElementById("bs-scroll-bottom");
+      var drawerToggleBtn = document.getElementById("bs-drawer-toggle");
+
+      if (a11yToggleBtn) {
+        a11yToggleBtn.innerHTML = ICON_A11Y;
+      }
+
+      // Buat Mobile Drawer & Backdrop (sebelah kanan / lawan dari header text)
+      var mobileDrawerBackdrop = document.createElement("div");
+      mobileDrawerBackdrop.id = "bs-mobile-drawer-backdrop";
+      document.body.appendChild(mobileDrawerBackdrop);
+
+      var mobileDrawerEl = document.createElement("aside");
+      mobileDrawerEl.id = "bs-mobile-drawer";
+      mobileDrawerEl.setAttribute("role", "dialog");
+      mobileDrawerEl.setAttribute("aria-modal", "true");
+      mobileDrawerEl.setAttribute("aria-label", "Menu Navigasi Mobile");
+      mobileDrawerEl.innerHTML =
+        '<div class="bs-drawer-header">' +
+          '<strong>Menu</strong>' +
+          '<button type="button" class="bs-drawer-close" aria-label="Tutup Drawer"><i class="bi bi-x-lg" aria-hidden="true"></i></button>' +
+        '</div>' +
+        '<div class="bs-drawer-body" data-lenis-prevent="true">' +
+          '<!-- Urutan 1: Tombol Dark / Light -->' +
+          '<button type="button" id="bs-drawer-theme-btn" class="bs-drawer-action-btn" aria-label="Ganti Mode Terang atau Gelap">' +
+            '<span class="bs-drawer-action-left"><span id="bs-drawer-theme-icon"></span><span id="bs-drawer-theme-label">Mode Gelap</span></span>' +
+            '<span class="bs-drawer-action-status" id="bs-drawer-theme-status">Dark</span>' +
+          '</button>' +
+          '<!-- Urutan 2: Tombol Menu Aksesibilitas -->' +
+          '<button type="button" id="bs-drawer-a11y-btn" class="bs-drawer-action-btn" aria-label="Buka Menu Aksesibilitas" aria-expanded="false">' +
+            '<span class="bs-drawer-action-left">' + ICON_A11Y + '<span>Menu Aksesibilitas</span></span>' +
+            '<span class="bs-drawer-action-status" id="bs-drawer-a11y-status">Normal</span>' +
+          '</button>' +
+          '<!-- Urutan 3: Widget Bawaan Blogspot -->' +
+          '<div id="bs-mobile-drawer-widgets"></div>' +
+        '</div>';
+      document.body.appendChild(mobileDrawerEl);
+
+      var drawerThemeBtn = document.getElementById("bs-drawer-theme-btn");
+      var drawerThemeIcon = document.getElementById("bs-drawer-theme-icon");
+      var drawerThemeLabel = document.getElementById("bs-drawer-theme-label");
+      var drawerThemeStatus = document.getElementById("bs-drawer-theme-status");
+      var drawerA11yBtn = document.getElementById("bs-drawer-a11y-btn");
+      var drawerA11yStatus = document.getElementById("bs-drawer-a11y-status");
+      var drawerWidgetsSlot = document.getElementById("bs-mobile-drawer-widgets");
+
+      // Pemindahan Widget Bawaan Blogspot (#crosscol) antara Desktop Sidebar & Mobile Drawer
+      var desktopRightCol = document.querySelector(".main-inner .column-custom-right");
+      var crosscolSection = document.getElementById("crosscol");
+      var mobileMediaQuery = window.matchMedia ? window.matchMedia("(max-width: 768px)") : null;
+
+      function isMobileView() {
+        return document.body.classList.contains("mobile") || (mobileMediaQuery && mobileMediaQuery.matches);
+      }
+
+      function syncWidgetPlacement() {
+        if (!crosscolSection || !desktopRightCol || !drawerWidgetsSlot) return;
+        if (isMobileView()) {
+          if (crosscolSection.parentNode !== drawerWidgetsSlot) {
+            drawerWidgetsSlot.appendChild(crosscolSection);
+          }
+        } else {
+          if (crosscolSection.parentNode !== desktopRightCol) {
+            desktopRightCol.appendChild(crosscolSection);
+          }
+          // Tutup mobile drawer otomatis jika beralih ke desktop view
+          setMobileDrawerOpen(false);
+        }
+      }
+
+      function setMobileDrawerOpen(open) {
+        mobileDrawerEl.classList.toggle("is-open", open);
+        mobileDrawerBackdrop.classList.toggle("is-open", open);
+        if (drawerToggleBtn) {
+          drawerToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+      }
+
+      if (drawerToggleBtn) {
+        drawerToggleBtn.addEventListener("click", function() {
+          setMobileDrawerOpen(!mobileDrawerEl.classList.contains("is-open"));
+        });
+      }
+
+      mobileDrawerEl.querySelector(".bs-drawer-close").addEventListener("click", function() {
+        setMobileDrawerOpen(false);
+      });
+
+      mobileDrawerBackdrop.addEventListener("click", function() {
+        setMobileDrawerOpen(false);
+      });
+
+      syncWidgetPlacement();
+      if (mobileMediaQuery) {
+        if (typeof mobileMediaQuery.addEventListener === "function") {
+          mobileMediaQuery.addEventListener("change", syncWidgetPlacement);
+        } else if (typeof mobileMediaQuery.addListener === "function") {
+          mobileMediaQuery.addListener(syncWidgetPlacement);
+        }
+      }
+      window.addEventListener("resize", syncWidgetPlacement, { passive: true });
+
+      // Sinkronisasi Tema Light / Dark (Desktop Header + Mobile Drawer)
+      function syncThemeUI() {
+        var isDark = document.documentElement.classList.contains("bs-dark");
+        if (themeBtn) {
+          themeBtn.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+          themeBtn.title = isDark ? "Beralih ke Mode Light (Bawaan)" : "Beralih ke Mode Dark (Sunblast)";
+          themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+        }
+        if (drawerThemeBtn) {
+          drawerThemeIcon.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+          drawerThemeLabel.textContent = isDark ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap";
+          drawerThemeStatus.textContent = isDark ? "Dark" : "Light";
+          drawerThemeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+        }
+      }
+
+      function toggleThemeMode() {
+        var nowDark = document.documentElement.classList.toggle("bs-dark");
+        try {
+          localStorage.setItem(STORAGE_THEME, nowDark ? "dark" : "light");
+        } catch (e) {}
+        syncThemeUI();
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", toggleThemeMode);
+      }
+      if (drawerThemeBtn) {
+        drawerThemeBtn.addEventListener("click", toggleThemeMode);
+      }
+      syncThemeUI();
+
+      // Navigasi Top & Bottom + Status Scroll Header Sticky
+      function updateScrollNav() {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        var docHeight = Math.max(
+          document.body.scrollHeight,
+          document.documentElement.scrollHeight
+        );
+        var winHeight = window.innerHeight || document.documentElement.clientHeight;
+        var maxScroll = docHeight - winHeight;
+        var threshold = 24;
+
+        if (headerEl) {
+          headerEl.classList.toggle("is-scrolled", scrollTop > 8);
+        }
+
+        if (!scrollTopBtn || !scrollBottomBtn) return;
+
+        if (maxScroll <= threshold) {
+          // Halaman pendek (tidak bisa di-scroll)
+          scrollTopBtn.classList.add("is-hidden");
+          scrollBottomBtn.classList.add("is-hidden");
+          return;
+        }
+
+        var atTop = scrollTop <= threshold;
+        var atBottom = scrollTop >= maxScroll - threshold;
+
+        if (atTop && !atBottom) {
+          // Berada di paling atas -> tampilkan 1 tombol (ke bawah)
+          scrollTopBtn.classList.add("is-hidden");
+          scrollBottomBtn.classList.remove("is-hidden");
+        } else if (atBottom && !atTop) {
+          // Berada di paling bawah -> tampilkan 1 tombol (ke atas)
+          scrollTopBtn.classList.remove("is-hidden");
+          scrollBottomBtn.classList.add("is-hidden");
+        } else {
+          // Tidak di top maupun tidak di bottom -> tampilkan 2 tombol (atas & bawah)
+          scrollTopBtn.classList.remove("is-hidden");
+          scrollBottomBtn.classList.remove("is-hidden");
+        }
+      }
+
+      if (scrollTopBtn) {
+        scrollTopBtn.addEventListener("click", function() {
+          if (lenisInstance && !animationsPaused) {
+            lenisInstance.scrollTo(0);
+          } else {
+            window.scrollTo({ top: 0, behavior: animationsPaused ? "auto" : "smooth" });
+          }
+        });
+      }
+
+      if (scrollBottomBtn) {
+        scrollBottomBtn.addEventListener("click", function() {
+          var targetY = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight
+          );
+          if (lenisInstance && !animationsPaused) {
+            lenisInstance.scrollTo(targetY);
+          } else {
+            window.scrollTo({ top: targetY, behavior: animationsPaused ? "auto" : "smooth" });
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateScrollNav, { passive: true });
+      window.addEventListener("resize", updateScrollNav, { passive: true });
+      if (typeof ResizeObserver === "function" && document.body) {
+        var bsResizeObserver = new ResizeObserver(function() {
+          updateScrollNav();
+        });
+        bsResizeObserver.observe(document.body);
+      }
+      updateScrollNav();
+      window.setTimeout(updateScrollNav, 500);
+
+      // Backdrop & Drawer Panel Aksesibilitas
+      var backdropEl = document.createElement("div");
+      backdropEl.id = "bs-a11y-backdrop";
+      document.body.appendChild(backdropEl);
+
+      var panelEl = document.createElement("aside");
+      panelEl.id = "bs-a11y-panel";
+      panelEl.setAttribute("role", "dialog");
+      panelEl.setAttribute("aria-modal", "true");
+      panelEl.setAttribute("aria-label", "Menu Aksesibilitas");
+      panelEl.innerHTML =
+        '<div class="bs-a11y-header">' +
+          '<div class="bs-a11y-title-wrap">' +
+            ICON_A11Y +
+            '<div><strong>Menu Aksesibilitas</strong><small>Sesuaikan kenyamanan baca Anda</small></div>' +
+          '</div>' +
+          '<button type="button" class="bs-a11y-close" aria-label="Tutup Menu Aksesibilitas">&times;</button>' +
+        '</div>' +
+        '<div class="bs-a11y-body" data-lenis-prevent="true">' +
+          '<div class="bs-a11y-voice-bar" id="bs-voice-bar">' +
+            '<button type="button" id="bs-voice-read-page">Baca Halaman</button>' +
+            '<button type="button" id="bs-voice-stop" class="bs-voice-stop">Hentikan Suara</button>' +
+            '<div class="bs-a11y-voice-hint">Moda Suara aktif: klik paragraf, judul, atau tautan untuk mendengarkan.</div>' +
+          '</div>' +
+          '<div class="bs-a11y-grid">' +
+            '<button type="button" class="bs-a11y-item" data-a11y="voice">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>' +
+              '<span>Moda Suara</span><span class="bs-a11y-badge" data-badge="voice">Nonaktif</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="textSize">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19L9 5l5 14M6 14h6"/><path d="M17 9v6M14 12h6"/></svg>' +
+              '<span>Perbesar Teks</span><span class="bs-a11y-badge" data-badge="textSize">Normal</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="lineHeight">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 6h10M11 12h10M11 18h10"/><path d="M6 4v16M3 7l3-3 3 3M3 17l3 3 3-3"/></svg>' +
+              '<span>Tinggi Baris</span><span class="bs-a11y-badge" data-badge="lineHeight">Normal</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="letterSpacing">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h16M7 14l-3 3 3 3M17 14l3 3-3 3"/><path d="M7 11l3-7 3 7M8.2 9h3.6M15 4v7"/></svg>' +
+              '<span>Spasi Teks</span><span class="bs-a11y-badge" data-badge="letterSpacing">Normal</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="contrast">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>' +
+              '<span>Kontras Tinggi</span><span class="bs-a11y-badge" data-badge="contrast">Nonaktif</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="grayscale">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18"/></svg>' +
+              '<span>Skala Abu-abu</span><span class="bs-a11y-badge" data-badge="grayscale">Nonaktif</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="links">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>' +
+              '<span>Sorot Tautan</span><span class="bs-a11y-badge" data-badge="links">Nonaktif</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="readableFont">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>' +
+              '<span>Font Ramah Baca</span><span class="bs-a11y-badge" data-badge="readableFont">Nonaktif</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="readingGuide">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/><path d="M5 7h14M5 17h14"/></svg>' +
+              '<span>Garis Bantu Baca</span><span class="bs-a11y-badge" data-badge="readingGuide">Nonaktif</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="bigCursor">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 3l7.07 16.97 2.51-7.39 7.39-2.51L4 3z"/></svg>' +
+              '<span>Kursor Besar</span><span class="bs-a11y-badge" data-badge="bigCursor">Nonaktif</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="hideImages">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="3" x2="21" y2="21"/></svg>' +
+              '<span>Sembunyikan Gambar</span><span class="bs-a11y-badge" data-badge="hideImages">Nonaktif</span>' +
+            '</button>' +
+            '<button type="button" class="bs-a11y-item" data-a11y="noAnim">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="10" y1="9" x2="10" y2="15"/><line x1="14" y1="9" x2="14" y2="15"/></svg>' +
+              '<span>Hentikan Animasi</span><span class="bs-a11y-badge" data-badge="noAnim">Nonaktif</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="bs-a11y-footer">' +
+          '<button type="button" class="bs-a11y-reset" id="bs-a11y-reset">Reset Semua Pengaturan</button>' +
+        '</div>';
+      document.body.appendChild(panelEl);
+
+      // Fungsi Moda Suara (Web Speech API - Bahasa Indonesia)
+      var lastSpokenEl = null;
+
+      function stopSpeech() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        if (lastSpokenEl) {
+          lastSpokenEl.classList.remove("bs-tts-speaking");
+          lastSpokenEl = null;
+        }
+      }
+
+      function speakText(text, sourceEl) {
+        if (!("speechSynthesis" in window)) return;
+        var cleaned = (text || "").replace(/\s+/g, " ").trim();
+        if (!cleaned) return;
+
+        stopSpeech();
+        var utter = new SpeechSynthesisUtterance(cleaned);
+        utter.lang = "id-ID";
+        utter.rate = 1.0;
+
+        var voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length) {
+          var idVoice = voices.find(function(v) {
+            return v.lang && v.lang.toLowerCase().indexOf("id") === 0;
+          });
+          if (idVoice) utter.voice = idVoice;
+        }
+
+        if (sourceEl) {
+          lastSpokenEl = sourceEl;
+          sourceEl.classList.add("bs-tts-speaking");
+        }
+
+        utter.onend = utter.onerror = function() {
+          if (lastSpokenEl) {
+            lastSpokenEl.classList.remove("bs-tts-speaking");
+            lastSpokenEl = null;
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      document.addEventListener("click", function(e) {
+        if (!a11yState.voice) return;
+        if (
+          e.target.closest("#bs-a11y-panel") ||
+          e.target.closest("#bs-header-actions") ||
+          e.target.closest("#bs-mobile-drawer")
+        ) return;
+        var targetNode = e.target.closest("p, h1, h2, h3, h4, li, a, td, blockquote, .post-body");
+        if (targetNode) {
+          var txt = targetNode.innerText || targetNode.textContent;
+          if (txt && txt.trim().length > 1) {
+            speakText(txt.slice(0, 1200), targetNode);
+          }
+        }
+      });
+
+      document.getElementById("bs-voice-read-page").addEventListener("click", function() {
+        var mainEl = document.querySelector(".column-center-outer") || document.querySelector(".content");
+        if (mainEl) {
+          speakText((mainEl.innerText || mainEl.textContent || "").slice(0, 3500), null);
+        }
+      });
+
+      document.getElementById("bs-voice-stop").addEventListener("click", stopSpeech);
+
+      function applyA11y() {
+        var root = document.documentElement;
+        root.classList.remove(
+          "bs-a11y-text-1", "bs-a11y-text-2", "bs-a11y-text-3",
+          "bs-a11y-lh-1", "bs-a11y-lh-2",
+          "bs-a11y-ls-1", "bs-a11y-ls-2"
+        );
+
+        if (a11yState.textSize > 0) root.classList.add("bs-a11y-text-" + a11yState.textSize);
+        if (a11yState.lineHeight > 0) root.classList.add("bs-a11y-lh-" + a11yState.lineHeight);
+        if (a11yState.letterSpacing > 0) root.classList.add("bs-a11y-ls-" + a11yState.letterSpacing);
+
+        root.classList.toggle("bs-a11y-contrast", !!a11yState.contrast);
+        root.classList.toggle("bs-a11y-grayscale", !!a11yState.grayscale);
+        root.classList.toggle("bs-a11y-links", !!a11yState.links);
+        root.classList.toggle("bs-a11y-font", !!a11yState.readableFont);
+        root.classList.toggle("bs-a11y-guide", !!a11yState.readingGuide);
+        root.classList.toggle("bs-a11y-big-cursor", !!a11yState.bigCursor);
+        root.classList.toggle("bs-a11y-hide-img", !!a11yState.hideImages);
+        root.classList.toggle("bs-a11y-no-anim", !!a11yState.noAnim);
+
+        syncLenisState(a11yState.noAnim);
+
+        if (!a11yState.voice) stopSpeech();
+        document.getElementById("bs-voice-bar").classList.toggle("is-shown", !!a11yState.voice);
+
+        // Update status tombol & badge
+        var textLabels = ["Normal", "112%", "124%", "136%"];
+        var lhLabels = ["Normal", "Sedang", "Lebar"];
+        var lsLabels = ["Normal", "Sedang", "Lebar"];
+
+        var hasAnyActive = false;
+        panelEl.querySelectorAll(".bs-a11y-item").forEach(function(btn) {
+          var key = btn.getAttribute("data-a11y");
+          var val = a11yState[key];
+          var isOn = typeof val === "number" ? val > 0 : !!val;
+          if (isOn) hasAnyActive = true;
+
+          btn.classList.toggle("is-active", isOn);
+          btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+
+          var badge = btn.querySelector("[data-badge]");
+          if (badge) {
+            if (key === "textSize") badge.textContent = textLabels[val] || "Normal";
+            else if (key === "lineHeight") badge.textContent = lhLabels[val] || "Normal";
+            else if (key === "letterSpacing") badge.textContent = lsLabels[val] || "Normal";
+            else badge.textContent = isOn ? "Aktif" : "Nonaktif";
+          }
+        });
+
+        if (a11yToggleBtn) {
+          a11yToggleBtn.classList.toggle("is-active", hasAnyActive);
+        }
+        if (drawerA11yBtn) {
+          drawerA11yBtn.classList.toggle("is-active", hasAnyActive);
+          drawerA11yStatus.textContent = hasAnyActive ? "Aktif" : "Normal";
+        }
+
+        try {
+          localStorage.setItem(STORAGE_A11Y, JSON.stringify(a11yState));
+        } catch (e) {}
+
+        updateScrollNav();
+      }
+
+      function setPanelOpen(open) {
+        panelEl.classList.toggle("is-open", open);
+        backdropEl.classList.toggle("is-open", open);
+        if (a11yToggleBtn) {
+          a11yToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        if (drawerA11yBtn) {
+          drawerA11yBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+      }
+
+      if (a11yToggleBtn) {
+        a11yToggleBtn.addEventListener("click", function() {
+          setPanelOpen(!panelEl.classList.contains("is-open"));
+        });
+      }
+
+      if (drawerA11yBtn) {
+        drawerA11yBtn.addEventListener("click", function() {
+          setMobileDrawerOpen(false);
+          setPanelOpen(true);
+        });
+      }
+
+      panelEl.querySelector(".bs-a11y-close").addEventListener("click", function() {
+        setPanelOpen(false);
+      });
+
+      backdropEl.addEventListener("click", function() {
+        setPanelOpen(false);
+      });
+
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+          if (panelEl.classList.contains("is-open")) {
+            setPanelOpen(false);
+          } else if (mobileDrawerEl.classList.contains("is-open")) {
+            setMobileDrawerOpen(false);
+          }
+        }
+      });
+
+      panelEl.querySelectorAll(".bs-a11y-item").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var key = this.getAttribute("data-a11y");
+          if (key === "textSize") a11yState.textSize = (a11yState.textSize + 1) % 4;
+          else if (key === "lineHeight") a11yState.lineHeight = (a11yState.lineHeight + 1) % 3;
+          else if (key === "letterSpacing") a11yState.letterSpacing = (a11yState.letterSpacing + 1) % 3;
+          else a11yState[key] = !a11yState[key];
+
+          applyA11y();
+          if (key === "voice" && a11yState.voice) {
+            speakText("Moda suara aktif. Klik teks pada halaman untuk dibacakan.", null);
+          }
+        });
+      });
+
+      document.getElementById("bs-a11y-reset").addEventListener("click", function() {
+        stopSpeech();
+        a11yState = Object.assign({}, defaultA11y);
+        applyA11y();
+      });
+
+      applyA11y();
+
+      /* =============================================
+         4. UNIFIED ANIMATION LOOP (LENIS + CURSOR)
+         ============================================= */
+      var lastTime = performance.now();
+
+      function tick(now) {
+        var dt = Math.min(now - lastTime, 50);
+        lastTime = now;
+
+        if (lenisInstance && !animationsPaused) {
+          lenisInstance.raf(now);
+        }
+
+        if (cursorEnabled && hasMoved && !a11yState.bigCursor) {
+          if (activeTarget && document.body.contains(activeTarget)) {
+            var rect = activeTarget.getBoundingClientRect();
+            var padX = activeMode === "card" ? 6 : (activeMode === "input" ? 3 : 6);
+            var padY = activeMode === "card" ? 6 : (activeMode === "input" ? 3 : 4);
+
+            var centerX = rect.left + rect.width / 2;
+            var centerY = rect.top + rect.height / 2;
+            var pullStrength = activeMode === "card" ? 0.025 : 0.07;
+            var offsetX = animationsPaused ? 0 : Math.max(-5, Math.min(5, (mouseX - centerX) * pullStrength));
+            var offsetY = animationsPaused ? 0 : Math.max(-5, Math.min(5, (mouseY - centerY) * pullStrength));
+
+            var computedRadius = parseFloat(window.getComputedStyle(activeTarget).borderRadius) || 4;
+            var pressShrink = isPressed ? 4 : 0;
+
+            target.w = rect.width + padX * 2 - pressShrink;
+            target.h = rect.height + padY * 2 - pressShrink;
+            target.x = rect.left - padX + offsetX + pressShrink / 2;
+            target.y = rect.top - padY + offsetY + pressShrink / 2;
+            target.r = Math.min(computedRadius + 4, 24);
+          } else {
+            var idleSize = isPressed ? IDLE_SIZE - 4 : IDLE_SIZE;
+            target.w = idleSize;
+            target.h = idleSize;
+            target.x = mouseX - idleSize / 2;
+            target.y = mouseY - idleSize / 2;
+            target.r = IDLE_RADIUS;
+          }
+
+          var lerp = animationsPaused ? 1 : (1 - Math.pow(1 - 0.22, dt / 16.67));
+          curr.x += (target.x - curr.x) * lerp;
+          curr.y += (target.y - curr.y) * lerp;
+          curr.w += (target.w - curr.w) * lerp;
+          curr.h += (target.h - curr.h) * lerp;
+          curr.r += (target.r - curr.r) * lerp;
+
+          cursorBox.style.transform = "translate3d(" + curr.x.toFixed(2) + "px," + curr.y.toFixed(2) + "px,0)";
+          cursorBox.style.width = curr.w.toFixed(2) + "px";
+          cursorBox.style.height = curr.h.toFixed(2) + "px";
+          cursorBox.style.borderRadius = curr.r.toFixed(2) + "px";
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      if (lenisInstance || cursorEnabled) {
+        requestAnimationFrame(tick);
+      }
+    }
+
+    if (document.readyState === "complete") {
+      initEnhancements();
+    } else {
+      window.addEventListener("load", initEnhancements);
+    }
+  })();
+  //]]>
+  </script>
+</body>
+
+<macro:includable id='sections' var='col'>
+  <macro:if cond='data:col.num == 0'>
+  <macro:else/>
+    <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-1&quot;' preferred='yes' showaddelement='yes'/>
+
+    <macro:if cond='data:col.num &gt;= 2'>
+      <table border='0' cellpadding='0' cellspacing='0' mexpr:class='&quot;section-columns columns-&quot; + data:col.num'>
+      <tbody>
+      <tr>
+        <td class='first columns-cell'>
+          <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-2-1&quot;'/>
+        </td>
+
+        <td class='columns-cell'>
+          <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-2-2&quot;'/>
+        </td>
+
+        <macro:if cond='data:col.num &gt;= 3'>
+          <td class='columns-cell'>
+            <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-2-3&quot;'/>
+          </td>
+        </macro:if>
+
+        <macro:if cond='data:col.num &gt;= 4'>
+          <td class='columns-cell'>
+            <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-2-4&quot;'/>
+          </td>
+        </macro:if>
+      </tr>
+      </tbody>
+      </table>
+
+      <macro:if cond='data:col.includeBottom'>
+        <b:section mexpr:class='data:col.class' mexpr:id='data:col.idPrefix + &quot;-3&quot;' showaddelement='no'/>
+      </macro:if>
+    </macro:if>
+  </macro:if>
+</macro:includable>
+
+<b:section-contents id='sidebar-right-1'/><b:section-contents id='sidebar-right-2-1'/><b:section-contents id='sidebar-right-2-2'/><b:section-contents id='sidebar-right-3'/><b:section-contents id='footer-1'/><b:section-contents id='footer-2-1'/><b:section-contents id='footer-2-2'/></html>
